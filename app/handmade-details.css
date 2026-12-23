@@ -11,7 +11,6 @@ body {
 
 .classic-hero h1,
 .classic-section-header h1,
-.classic-contact-title,
 .contact-paper-title {
   font-family: var(--classic-serif);
   font-weight: 550;
@@ -26,7 +25,6 @@ body {
 
 .classic-hero h1 em,
 .classic-section-header h1 em,
-.classic-contact-title em,
 .contact-paper-title em {
   font-weight: 400;
   letter-spacing: -0.03em;
@@ -34,7 +32,6 @@ body {
 
 .classic-nav button,
 .classic-header-contact,
-.classic-primary,
 .classic-wordmark-text {
   font-weight: 600;
 }
@@ -58,14 +55,14 @@ body {
 }
 
 .classic-section-header h1 em,
-.classic-offduty .classic-contact-title em {
+.section-title em {
   position: relative;
   display: inline-block;
   isolation: isolate;
 }
 
 .classic-section-header h1 em::after,
-.classic-offduty .classic-contact-title em::after {
+.section-title em::after {
   content: "";
   position: absolute;
   inset: auto -2% -0.12em 1%;
@@ -116,13 +113,6 @@ body {
   );
 }
 
-.contact-paper {
-  border-radius: 14px 22px 16px 20px;
-  box-shadow:
-    2px 5px 0 #e1eccf,
-    0 16px 35px #244a2a06;
-}
-
 .classic-wordmark > span:first-child {
   border-radius: 14px 11px 15px 10px;
   transition:
@@ -157,12 +147,6 @@ body {
   box-shadow:
     4px 5px 0 #304731,
     0 16px 27px #0003;
-}
-
-.dark .contact-paper {
-  box-shadow:
-    2px 5px 0 #263b26,
-    0 16px 35px #0002;
 }
 
 @media (max-width: 600px) {
@@ -254,9 +238,6 @@ body {
 }
 .dark .classic-portrait figcaption {
   color: #344e3d;
-}
-.dark .classic-about {
-  border-top-color: #3e5142;
 }
 .dark .classic-footer {
   border-top-color: #3e5142;

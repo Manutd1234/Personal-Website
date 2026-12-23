@@ -35,13 +35,13 @@
 }
 
 .skill-atelier .skill-physics-toolbar button {
-  min-height: 42px;
-  padding: 8px 13px;
+  min-height: 44px;
+  padding: 8px 14px;
   border-color: #c3cdbb;
-  border-radius: 9px;
+  border-radius: var(--control-radius);
   background: #fffef9;
   color: #3a5846;
-  font: 600 12px/1.5 var(--skill-label-font);
+  font: var(--control-font);
 }
 
 .skill-atelier .skill-physics-toolbar button:hover:not(:disabled) {

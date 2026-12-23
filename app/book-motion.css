@@ -2,7 +2,7 @@
    disappearing controls row nor a long chapter can resize the green surround. */
 .book-carousel .book-stage {
   --library-theatre-height: clamp(530px, 64svh, 680px);
-  --library-side-padding: 34px;
+  --library-side-padding: var(--panel-pad);
   --library-bottom-padding: 24px;
 }
 
@@ -74,7 +74,6 @@
 @container project-books (max-width: 760px) {
   .book-carousel .book-stage {
     --library-theatre-height: clamp(530px, 66svh, 650px);
-    --library-side-padding: 22px;
     --library-bottom-padding: 20px;
   }
   .book-carousel .book-stage .book-details {
@@ -102,12 +101,6 @@
   }
   .book-carousel .book-details .reader-navigation {
     margin-top: 22px;
-  }
-}
-
-@container project-books (max-width: 480px) {
-  .book-carousel .book-stage {
-    --library-side-padding: 17px;
   }
 }
 

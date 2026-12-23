@@ -1,11 +1,11 @@
 .contact-paper {
   position: relative;
   isolation: isolate;
-  padding: clamp(25px, 4vw, 46px) clamp(22px, 4vw, 46px) 0;
-  border: 1px solid #bfd6b5;
-  border-radius: 26px;
+  padding: var(--panel-pad) var(--panel-pad) 0;
+  border: 1px solid var(--panel-line-green);
+  border-radius: var(--panel-radius);
   background: #edf5e5;
-  box-shadow: 0 6px 0 #e1eccf;
+  box-shadow: var(--panel-shadow);
   color: var(--ink);
   font-family: var(--classic-display);
 }
@@ -148,7 +148,6 @@
   flex-wrap: wrap;
   gap: 1px 12px;
   margin-top: 11px;
-  padding-inline: 5px;
   color: #577049;
   font: 400 12px/1.7 var(--classic-display);
 }
@@ -157,8 +156,10 @@
   align-items: center;
   justify-content: center;
   gap: 7px;
-  min-width: 103px;
   min-height: 44px;
+  /* The label ends on the panel margin; only its hover shape reaches past. */
+  margin-right: -12px;
+  padding-inline: 12px;
   border-radius: 999px;
   color: #165c3d;
   font: 650 12px/1.5 var(--classic-display);
@@ -204,9 +205,7 @@
   outline-offset: 5px;
 }
 .dark .contact-paper {
-  border-color: #3f5c43;
   background: #1b2c20;
-  box-shadow: 0 6px 0 #263d29;
 }
 .dark .contact-paper-invitation,
 .dark .contact-paper-note,
@@ -275,10 +274,6 @@
   }
 }
 @media (max-width: 460px) {
-  .contact-paper {
-    padding-inline: 20px;
-    border-radius: 20px;
-  }
   .contact-paper-title br {
     display: block;
   }

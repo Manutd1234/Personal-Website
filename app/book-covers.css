@@ -4,8 +4,8 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 10px 14px;
-  font: 500 clamp(20px, 2.5cqw, 27px)/1.2 var(--portfolio-serif), Georgia, serif;
-  letter-spacing: -0.045em;
+  font: var(--panel-title);
+  letter-spacing: -0.02em;
 }
 .book-carousel .book-library-label > span {
   border: 1px solid color-mix(in srgb, var(--book-cream) 18%, transparent);
@@ -21,7 +21,7 @@
 .book-carousel .book-stage .book-project-picker select {
   min-height: 46px;
   padding: 10px 36px 10px 15px;
-  border-radius: 12px;
+  border-radius: var(--control-radius);
   background: color-mix(in srgb, var(--paper) 40%, transparent);
   font: 500 14px/1.5 var(--portfolio-sans), "Helvetica Neue", sans-serif;
   letter-spacing: -0.015em;
@@ -72,7 +72,6 @@
   height: 4px;
 }
 @container project-books (max-width: 560px) {
-  .book-carousel .book-stage .book-library-label { font-size: 22px; }
   .book-carousel .book-stage .book-project-picker { width: 100%; }
   .book-carousel .book-stage .book-project-picker select { font-size: 13px; }
 }

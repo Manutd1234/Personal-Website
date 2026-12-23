@@ -124,7 +124,7 @@ export default function BuildJourney({
 
   return (
     <section
-      className="builder-workbench build-journey"
+      className="profile-section builder-workbench build-journey"
       ref={ref}
       aria-labelledby={`${prefix}-title`}
       data-running={running}
@@ -132,7 +132,7 @@ export default function BuildJourney({
     >
       <header className="builder-workbench-heading">
         <div>
-          <h2 id={`${prefix}-title`}>From a question to a <em>working system.</em></h2>
+          <h2 id={`${prefix}-title`} className="section-title">From a question to a <em>working system.</em></h2>
           <p className="journey-mindset">I turn requirements into clear interfaces, tested features and reliable releases.</p>
         </div>
         {!reduced && <button

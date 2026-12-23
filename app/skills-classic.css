@@ -6,10 +6,11 @@
 
 .skills-classic-workspace {
   min-width: 0;
-  padding: clamp(18px, 3vw, 32px);
-  border: 1px solid #cbd4c0;
-  border-radius: 10px 20px 14px 8px;
-  background: #faf8ef;
+  padding: var(--panel-pad);
+  border: 1px solid var(--panel-line);
+  border-radius: var(--panel-radius);
+  background: var(--panel-paper);
+  box-shadow: var(--panel-shadow);
 }
 
 .skills-classic-quick-action {
@@ -263,22 +264,25 @@
 
 .skills-classic-languages {
   display: grid;
-  grid-template-columns: 195px minmax(0, 1fr);
+  grid-template-columns: max-content minmax(0, 1fr);
   align-items: start;
-  gap: 26px;
-  margin-top: 24px;
-  padding: 27px;
-  border: 1px solid #cfe0c9;
-  border-radius: 16px;
-  background: #edf5df;
+  gap: 48px;
+}
+
+/* Both lists below the skill pile open on the panel's own left edge. */
+.skills-classic-credentials,
+.skills-classic-languages {
+  margin-top: var(--section-pad);
+  padding-top: var(--section-pad);
+  border-top: 1px solid var(--panel-line);
 }
 
 .skills-classic-languages h2,
 .skills-classic-credentials h2 {
   margin-top: 0;
-  color: #214b37;
-  font: 700 21px/1.35 var(--classic-display);
-  letter-spacing: -0.03em;
+  color: var(--ink);
+  font: var(--panel-title);
+  letter-spacing: -0.02em;
 }
 
 .skills-classic-languages dl {
@@ -296,12 +300,6 @@
   margin-top: 7px;
   color: #566650;
   font: 400 12px/1.7 var(--classic-display);
-}
-
-.skills-classic-credentials {
-  margin-top: 28px;
-  padding-top: 25px;
-  border-top: 1px solid #c9ddc6;
 }
 
 .skills-classic-credentials > header {
@@ -570,11 +568,6 @@
   outline-offset: 4px;
 }
 
-.dark .skills-classic-workspace {
-  border-color: #42513e;
-  background: #202e23;
-}
-
 .dark .skills-classic-search > label {
   color: #c2d8b6;
 }
@@ -636,8 +629,6 @@
 }
 
 .dark .skills-classic-card h3,
-.dark .skills-classic-languages h2,
-.dark .skills-classic-credentials h2,
 .dark .skills-classic-issuer h4 {
   color: #dfebd6;
 }
@@ -652,7 +643,6 @@
 }
 
 .dark .skills-classic-empty,
-.dark .skills-classic-languages,
 .dark .skills-classic-issuer,
 .dark .skills-classic-playground {
   border-color: #435c3b;
@@ -687,10 +677,6 @@
 }
 
 @media (max-width: 720px) {
-  .skills-classic-workspace {
-    padding: 20px;
-  }
-
   .skills-classic-grid,
   .skills-classic-credential-grid,
   .skills-classic-issuer > ul {
@@ -707,17 +693,9 @@
     gap: 8px;
   }
 
-  .skills-classic-languages {
-    padding: 23px;
-  }
 }
 
 @media (max-width: 460px) {
-  .skills-classic-workspace {
-    padding: 14px;
-    border-radius: 18px;
-  }
-
   .skills-classic-card {
     padding: 18px;
   }

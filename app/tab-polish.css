@@ -92,9 +92,9 @@ html {
   min-height: 44px;
   padding: 9px 18px;
   border: 1px solid #84ae87;
-  border-radius: 10px;
+  border-radius: var(--control-radius);
   background: #f7fff2;
-  font-weight: 650;
+  font-weight: 600;
 }
 .book-carousel .book-current button:hover {
   background: #fffef3;

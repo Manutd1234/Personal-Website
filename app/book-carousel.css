@@ -15,9 +15,10 @@
   --book-height: calc(var(--book-width) * 1.42);
   position: relative;
   overflow: hidden;
-  padding: 28px 34px 24px;
-  border: 1px solid #b9d3b5;
-  border-radius: 18px;
+  padding: 28px var(--panel-pad) 24px;
+  border: 1px solid var(--panel-line-green);
+  border-radius: var(--panel-radius);
+  box-shadow: var(--panel-shadow);
   color: var(--book-cream);
   background: #def1db;
   isolation: isolate;
@@ -27,7 +28,6 @@
   --book-cream: #f2efde;
   --book-muted: #b8c9bb;
   --book-lime: #d3e4ad;
-  border-color: #285142;
   background: #12372d;
 }
 
@@ -954,7 +954,7 @@
 @container project-books (max-width: 760px) {
   .book-carousel .book-stage {
     --book-width: clamp(166px, 28cqw, 210px);
-    padding: 20px 22px;
+    padding-block: 20px;
   }
   .book-carousel .book-stage-header {
     align-items: flex-start;
@@ -1021,8 +1021,6 @@
 @container project-books (max-width: 480px) {
   .book-carousel .book-stage {
     --book-width: 166px;
-    padding-inline: 17px;
-    border-radius: 12px;
   }
   .book-carousel .book-stage-header {
     min-height: 48px;

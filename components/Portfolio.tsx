@@ -264,11 +264,11 @@ export default function Portfolio() {
                   />
                   <section
                     id="life-in-pictures"
-                    className="classic-contact classic-offduty"
+                    className="profile-section classic-offduty"
                     aria-labelledby="offduty-title"
                   >
-                    <header className="border-t border-zinc-200 pt-10 pb-6 dark:border-zinc-800">
-                      <h2 id="offduty-title" className="classic-contact-title">
+                    <header>
+                      <h2 id="offduty-title" className="section-title">
                         Off the <em>clock.</em>
                       </h2>
                     </header>

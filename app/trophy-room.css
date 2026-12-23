@@ -131,8 +131,8 @@
 .award-tablet-home-heading h3 {
   margin: 0;
   color: #f3f7e8;
-  font: 550 clamp(21px, 2.4vw, 26px)/1.25 var(--classic-display);
-  letter-spacing: -0.025em;
+  font: var(--panel-title);
+  letter-spacing: -0.02em;
 }
 .trophy-search {
   display: flex;

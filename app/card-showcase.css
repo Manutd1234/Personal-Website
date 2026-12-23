@@ -3,8 +3,8 @@
   display: flex;
   align-items: center;
   gap: 14px;
-  padding: 14px;
-  border-bottom: 1px solid var(--career-border, #cde3d3);
+  padding: 14px var(--panel-pad);
+  border-bottom: 1px solid var(--career-border, #d6dfcb);
   background: #f8fcf3;
 }
 .deck-tabs {
@@ -27,7 +27,7 @@
   border-radius: 12px;
   color: #365744;
   background: #eff6e9;
-  font: 650 13px/1.4 var(--classic-display);
+  font: var(--control-font);
   isolation: isolate;
 }
 .deck-tabs button[aria-selected="true"] {
@@ -87,12 +87,12 @@
   display: flex;
   gap: 26px;
   margin: 0;
-  padding: 34px 22px 28px;
+  padding: 34px var(--panel-pad) 28px;
   overflow-x: auto;
   overflow-y: hidden;
   overscroll-behavior-x: contain;
   scroll-snap-type: x mandatory;
-  scroll-padding-inline: 22px;
+  scroll-padding-inline: var(--panel-pad);
   list-style: none;
   scrollbar-width: thin;
   scrollbar-color: #9bb49a transparent;
@@ -130,7 +130,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px 18px;
-  padding: 0 22px 22px;
+  padding: 0 var(--panel-pad) 22px;
 }
 .deck-nav {
   display: flex;
@@ -471,7 +471,7 @@
 }
 .tcg-identity {
   flex: none;
-  padding: 0 16px;
+  padding: 0 14px;
 }
 .tcg-identity h3 {
   margin: 0;
@@ -609,7 +609,7 @@
 }
 .tcg-back-identity {
   flex: none;
-  padding: 0 16px 12px;
+  padding: 0 14px 12px;
   border-bottom: 1px solid var(--tcg-line);
 }
 .tcg-back-org {
@@ -637,7 +637,7 @@
   min-height: 0;
   flex: 1;
   margin-top: -11px;
-  padding: 12px 16px 6px;
+  padding: 12px 14px 6px;
   overflow-y: auto;
   overscroll-behavior: contain;
   scrollbar-color: var(--tcg-line) transparent;
@@ -835,7 +835,7 @@
 @media (max-width: 700px) {
   .deck-toolbar {
     gap: 10px;
-    padding: 10px;
+    padding: 12px;
   }
   .deck-tabs {
     grid-template-columns: repeat(2, minmax(0, 1fr));

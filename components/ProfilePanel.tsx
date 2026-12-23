@@ -110,9 +110,9 @@ export default function ProfilePanel({
           </div>
         </div>
       </section>
-      <section className="classic-about" aria-labelledby="about-title">
+      <section className="profile-section classic-about" aria-labelledby="about-title">
         <div>
-          <h2 id="about-title">About me</h2>
+          <h2 id="about-title" className="section-title">About <em>me.</em></h2>
           <div className="classic-now">
             <h3>Right now</h3>
             <ul>
