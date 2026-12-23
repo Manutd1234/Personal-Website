@@ -2,6 +2,9 @@ import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useId, useRef, useState } from "react";
 import { ActivePlaybackClock, BUILD_ACTION_BEATS_MS, sceneActionStart, sceneBeatAt } from "./build-journey-timeline";
 
+import { Undo2 } from "lucide-react";
+import JourneyEngineer from "./JourneyEngineer";
+
 const actions = ["Define the requirements", "Test the approach", "Trace the data flow", "Build, test & review", "Deploy & observe"];
 const titles = ["Define requirements", "Prototype and compare", "Design interfaces and data flow", "Implement, test and review", "Deploy and observe"];
 const results = [
@@ -72,28 +75,6 @@ export default function BuildJourneyScene({ stage, description, onFocusChange, o
   const typing = working && stage === 3 && !inspecting;
   const finished = visibleBeat >= 7;
   const pointerIndex = Math.min(2, Math.max(0, Math.floor((visibleBeat - 1) / 2)));
-  // Reach, act, then let the screen respond on the following beat. The elbow
-  // and wrist travel together, keeping the larger gestures attached to the body.
-  const handX = selecting ? (pressing ? 20 : 10) : typing ? (gesture ? 7 : -3) : 0;
-  const handY = selecting ? (pressing ? 6 : -3) : typing ? (gesture ? -5 : 1) : 0;
-  const leftX = sketching ? -5 + pointerIndex * 3 : guiding ? -3 : inspecting ? 8 + (gesture ? -3 : 3) : typing ? (gesture ? -5 : 4) : 0;
-  const leftY = sketching ? (gesture ? -5 : -9) + pointerIndex : guiding ? -3 : inspecting ? -29 + (gesture ? -2 : 1) : typing ? (gesture ? 1 : -6) : 0;
-  const leftWrist = { x: 292 + leftX, y: 170 + leftY };
-  const rightWrist = { x: 346 + handX, y: 170 + handY };
-  // Keep upper arms beside the torso. The forearms carry the action, without
-  // an unconstrained elbow solver swinging the sleeves out between poses.
-  const leftElbow = {
-    x: sketching ? 275 : inspecting ? 276 : typing && !gesture ? 278 : 277,
-    y: sketching ? 153 : inspecting ? 150 : typing && !gesture ? 156 : 155,
-  };
-  const rightElbow = {
-    x: selecting ? 365 : typing ? 362 : 363,
-    y: selecting ? (pressing ? 153 : 151) : typing && !gesture ? 156 : 155,
-  };
-  // One smooth segment meets the hand exactly; there is no overshoot or
-  // backward tail at the wrist as the magnifier and mouse poses change.
-  const leftForearm = `M${leftElbow.x} ${leftElbow.y}Q${(leftElbow.x + leftWrist.x) / 2 - 2} ${(leftElbow.y + leftWrist.y) / 2 + 2} ${leftWrist.x} ${leftWrist.y}`;
-  const rightForearm = `M${rightElbow.x} ${rightElbow.y}Q${(rightElbow.x + rightWrist.x) / 2 + 2} ${(rightElbow.y + rightWrist.y) / 2 + 2} ${rightWrist.x} ${rightWrist.y}`;
   const poseTransition = { duration: reducedMotion ? 0 : .5, ease: [0.22, 0.61, 0.36, 1] as const };
 
   // Schedule only the eight visible beats; pauses preserve exact active time.
@@ -204,63 +185,7 @@ export default function BuildJourneyScene({ stage, description, onFocusChange, o
         <g className="montage-choice-piece"><path d="M565 63L586 57L603 66L582 73Z" fill="#dceaf5" stroke="#688594" strokeWidth="1.5" /><path d="M565 63V75L582 84V73L603 66V78L582 84" fill="#a3c9e3" stroke="#688594" strokeWidth="1.5" /></g>
       </g>
 
-      {/* Hands and controls stay above the foreground monitor, so each action is visible. */}
-      <g className="montage-engineer">
-        <path d="M262 157V117Q262 103 276 103H358Q373 103 374 119V169" fill="#81a89a" stroke="#335746" strokeWidth="2.5" />
-        <path d="M276 167L281 118Q286 108 301 108H336Q353 108 361 123L368 171" fill="#69a585" stroke="#335746" strokeWidth="2.5" />
-        <path d="M303 99V112L319 124L334 111V96" fill="#e8b48f" stroke="#6f5141" strokeWidth="2" />
-        <path d="M301 108L319 123L334 108L344 116L329 134L319 127L310 135L291 117Z" fill="#fffaf0" stroke="#335746" strokeWidth="2" />
-        <path d="M319 130V174" stroke="#335746" strokeWidth="1.8" />
-        <motion.g className="montage-person-head" animate={{ rotate: celebrating ? -9 : inspecting ? 5 : sketching ? -10 : guiding ? -8 + pointerIndex * 4 : finished ? -3 : selecting ? pointerIndex * 3 - 3 : typing ? 5 : 0, y: typing || sketching ? 3 : celebrating ? -2 : 0 }} transition={poseTransition}>
-          <path d="M290 57Q291 31 317 31Q344 32 346 57L343 84Q341 101 323 106Q306 105 296 93L291 77" fill="#efc39d" stroke="#6f5141" strokeWidth="2" />
-          <path d="M292 76Q283 63 288 47Q293 27 317 26Q342 27 349 46L345 60L337 54L331 43Q315 54 299 49L299 74Z" fill="#284b3e" stroke="#284b3e" strokeWidth="2" />
-          <path d="M296 43Q309 33 324 36M330 34Q340 37 343 44" fill="none" stroke="#658a6e" strokeWidth="2" strokeLinecap="round" />
-          <path d="M298 71Q286 64 289 78Q292 86 298 84" fill="#efc39d" stroke="#6f5141" strokeWidth="1.5" />
-          <path d="M307 64L314 63M329 64L336 67" stroke="#335746" strokeWidth="2.3" strokeLinecap="round" />
-          <g className="montage-person-eyes" fill="#335746"><ellipse cx="312" cy="72" rx="2" ry="2.7" /><ellipse cx="333" cy="73" rx="2" ry="2.7" /></g>
-          <path d="M328 74L334 83L328 84" fill="none" stroke="#9c7156" strokeWidth="1.8" strokeLinecap="round" />
-          <motion.path d="M313 93Q321 98 328 92" animate={{ d: celebrating ? "M312 91Q322 105 332 91" : "M313 93Q321 98 328 92" }} transition={poseTransition} fill="none" stroke="#9c7156" strokeWidth="1.8" strokeLinecap="round" />
-        </motion.g>
-        <g className="montage-control-surface">
-          <path d="M279 139H354L361 170H273Z" fill="#315746" stroke="#244336" strokeWidth="2" strokeLinejoin="round" />
-          <path d="M285 144H349L353 164H280Z" fill="#d9ead4" />
-          <path className="montage-control-code" d="M291 150H319M291 155H335M291 160H312" fill="none" stroke="#65967d" strokeWidth="2" strokeLinecap="round" />
-          <path d="M273 170H361L390 190H249Z" fill="#dce8d3" stroke="#335746" strokeWidth="2" strokeLinejoin="round" />
-          <path className="montage-control-keys" d="M270 175H339M263 180H344M283 171L275 184M300 171L296 184M320 171V184M337 171L341 184" stroke="#8ba98d" strokeWidth="1.6" />
-          <path d="M307 184H337L341 188H303Z" fill="#a9c5ac" />
-          <ellipse cx="364" cy="183" rx="13" ry="8" fill="#f4f3df" stroke="#53765c" strokeWidth="1.8" /><path d="M364 176V181" stroke="#53765c" strokeWidth="1.4" /><circle className="montage-control-touch" cx="364" cy="181" r="12" fill="none" stroke="#e79271" strokeWidth="2.5" />
-        </g>
-        {/* The paper shares the hand's coordinate system, so the pencil lands
-            on it without a backward reach or a floating grip. */}
-        <g className="montage-note-prop" aria-hidden="true">
-          <path d="M270 157L312 153L327 183L280 187Z" fill="#fff7d7" stroke="#ae9d70" strokeWidth="1.6" />
-          <path className="montage-note-ink" d="M284 164L305 162M287 170L312 167M289 176L311 173M292 181L316 177" stroke="#63877a" strokeWidth="1.7" strokeLinecap="round" fill="none" pathLength="100" />
-        </g>
-        <g className="montage-arm-left">
-          <motion.path d="M284 123L277 151" animate={{ d: `M284 123L${leftElbow.x} ${leftElbow.y - 4}` }} transition={poseTransition} stroke="#335746" strokeWidth="25" strokeLinecap="round" />
-          <motion.path d="M284 123L277 151" animate={{ d: `M284 123L${leftElbow.x} ${leftElbow.y - 4}` }} transition={poseTransition} stroke="#69a585" strokeWidth="20" strokeLinecap="round" />
-          <motion.path d="M277 155Q282.5 164.5 292 170" animate={{ d: leftForearm }} transition={poseTransition} fill="none" stroke="#6f5141" strokeWidth="15" strokeLinecap="round" />
-          <motion.path d="M277 155Q282.5 164.5 292 170" animate={{ d: leftForearm }} transition={poseTransition} fill="none" stroke="#efc39d" strokeWidth="12" strokeLinecap="round" />
-          <motion.g animate={{ x: leftX, y: leftY }} transition={poseTransition}>
-            <g className="montage-hand-left">
-              <g className="montage-pencil" aria-hidden="true"><path d="M302 153L307 152L312 178L308 184L305 179Z" fill="#e9bb68" stroke="#8d774f" strokeWidth="1.2" /><path d="M308 184L312 178L305 179Z" fill="#f7e1b5" /><path d="M308 184L309 180" stroke="#465e4e" strokeWidth="1.5" /></g>
-              <path d="M289 165Q295 163 303 170L308 174Q310 178 306 178L297 173L302 178Q302 181 298 179L290 175Z" fill="#efc39d" stroke="#9c7156" strokeWidth="1.4" strokeLinejoin="round" />
-              <g className="montage-magnifier" aria-hidden="true"><path d="M303 170L313 152" stroke="#577e6a" strokeWidth="5" strokeLinecap="round" /><circle cx="318" cy="143" r="14" fill="#dceef4cc" stroke="#3f6b57" strokeWidth="3" /><path d="M312 136Q318 132 324 138" fill="none" stroke="#fffef6" strokeWidth="3" strokeLinecap="round" /></g>
-            </g>
-          </motion.g>
-        </g>
-        <g className="montage-arm-right">
-          <motion.path d="M354 124L363 151" animate={{ d: `M354 124L${rightElbow.x} ${rightElbow.y - 4}` }} transition={poseTransition} stroke="#335746" strokeWidth="25" strokeLinecap="round" />
-          <motion.path d="M354 124L363 151" animate={{ d: `M354 124L${rightElbow.x} ${rightElbow.y - 4}` }} transition={poseTransition} stroke="#69a585" strokeWidth="20" strokeLinecap="round" />
-          <g className="montage-working-forearm">
-            <motion.path d="M363 155Q356.5 164.5 346 170" animate={{ d: rightForearm }} transition={poseTransition} fill="none" stroke="#6f5141" strokeWidth="15" strokeLinecap="round" />
-            <motion.path d="M363 155Q356.5 164.5 346 170" animate={{ d: rightForearm }} transition={poseTransition} fill="none" stroke="#efc39d" strokeWidth="12" strokeLinecap="round" />
-            <motion.g animate={{ x: handX, y: handY }} transition={poseTransition}><g className="montage-hand-right">
-              <path d="M349 165Q342 163 335 170L330 174Q328 178 332 178L341 173L336 178Q336 181 340 179L348 175Z" fill="#efc39d" stroke="#9c7156" strokeWidth="1.4" strokeLinejoin="round" />
-            </g></motion.g>
-          </g>
-        </g>
-      </g>
+      <JourneyEngineer stage={stage} beat={visibleBeat} animate={animate} reducedMotion={reducedMotion} />
       <g className="montage-review-seal" aria-hidden="true"><circle cx="472" cy="57" r="18" fill="#eef5df" stroke="#7ba075" strokeWidth="1.6" /><path d="M462 57L469 64L482 49" fill="none" stroke="#438361" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" /></g>
       <g transform="translate(0 80)">
       {/* A shallow isometric desk grounds the upright, readable monitor. */}
@@ -300,7 +225,7 @@ export default function BuildJourneyScene({ stage, description, onFocusChange, o
           {stage === 2 && <span className="montage-request-token" key={`request-${action.count}`} data-motion={requestMotion} aria-hidden="true" />}
           {stage === 4 && <span className="montage-release-package" key={`delivery-${action.count}`} data-travel={delivering} aria-hidden="true"><svg viewBox="0 0 24 24" fill="#f4ce87" stroke="#456d56" strokeWidth="1.5" strokeLinejoin="round"><path d="M3 6L12 2L21 6L12 10ZM3 6V17L12 22L21 17V6M12 10V22M8 4L17 8V13" /></svg></span>}
         </div>
-        <p className="montage-process-note" data-return={stage === 2 && completed >= 3} data-feedback={stage === 4 && completed >= 3}><span aria-hidden="true">{stage === 2 && completed >= 3 || stage === 4 && completed >= 3 ? "↶" : "→"}</span>{screen.notes[completed]}</p>
+        <p className="montage-process-note" data-return={stage === 2 && completed >= 3} data-feedback={stage === 4 && completed >= 3}><span aria-hidden="true">{stage === 2 && completed >= 3 || stage === 4 && completed >= 3 ? <Undo2 size="1em" strokeWidth={2.2} /> : "→"}</span>{screen.notes[completed]}</p>
       </div>
       <motion.div
         className="montage-screen-cursor"
