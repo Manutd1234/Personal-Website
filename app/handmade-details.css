@@ -15,7 +15,8 @@ body {
 .contact-paper-title {
   font-family: var(--classic-serif);
   font-weight: 550;
-  letter-spacing: -0.055em;
+  letter-spacing: -0.035em;
+  word-spacing: 0.05em;
 }
 
 .classic-hero h1 {
@@ -28,7 +29,7 @@ body {
 .classic-contact-title em,
 .contact-paper-title em {
   font-weight: 400;
-  letter-spacing: -0.055em;
+  letter-spacing: -0.03em;
 }
 
 .classic-nav button,
@@ -75,23 +76,6 @@ body {
   transform-origin: left center;
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 16' preserveAspectRatio='none'%3E%3Cpath d='M3 10C94 0 220 14 395 5M17 14C130 7 245 13 373 9' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E")
     center / 100% 100% no-repeat;
-}
-
-.classic-kicker::before {
-  width: 25px;
-  height: 7px;
-  border-radius: 0;
-  clip-path: polygon(
-    0 42%,
-    10% 16%,
-    38% 5%,
-    80% 12%,
-    100% 32%,
-    91% 69%,
-    53% 91%,
-    15% 100%,
-    3% 77%
-  );
 }
 
 .classic-portrait {
@@ -345,5 +329,9 @@ body {
 @media (max-width: 600px) {
   .classic-header-contact {
     display: none;
+  }
+  .classic-nav button {
+    /* Longer labels need more than one fifth of a narrow phone's tab bar. */
+    flex: 1 1 auto;
   }
 }

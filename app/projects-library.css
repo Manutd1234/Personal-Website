@@ -37,14 +37,14 @@
   background: var(--classic-green);
 }
 .project-shelf-tabs button > span {
-  font: 400 10px var(--font-mono);
+  font: 400 12px var(--classic-display);
   opacity: 0.7;
 }
 .project-all-source {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  font: 500 11px var(--font-mono);
+  font: 500 12px var(--classic-display);
   color: var(--classic-muted);
   white-space: nowrap;
 }
@@ -59,9 +59,7 @@
 }
 .book-highlights h4 {
   margin-bottom: 10px;
-  font: 650 9px/1.7 var(--font-mono);
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
+  font: 650 12px/1.7 var(--classic-display);
   color: var(--book-lime);
 }
 .book-highlights ul {
@@ -131,9 +129,7 @@
 }
 .book-build-notes dt {
   margin-bottom: 5px;
-  font: 650 9px/1.7 var(--font-mono);
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
+  font: 650 12px/1.7 var(--classic-display);
   color: var(--book-lime);
 }
 .book-build-notes dd {
@@ -164,7 +160,7 @@
   text-underline-offset: 5px;
 }
 .book-original > p {
-  font: 400 10px/1.8 var(--classic-display);
+  font: 400 12px/1.8 var(--classic-display);
   color: var(--book-muted);
   margin-top: 3px;
 }
@@ -181,7 +177,7 @@
     font-size: 12px;
   }
   .project-all-source {
-    font-size: 10px;
+    font-size: 12px;
   }
   .book-build-notes {
     gap: 17px;

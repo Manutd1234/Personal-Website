@@ -56,7 +56,7 @@
   border-radius: 50%;
   color: #2d6542;
   background: #fffdf5;
-  font: 500 10px/1.2 var(--font-mono);
+  font: 500 12px/1.2 var(--classic-display);
 }
 .deck-tabs button[aria-selected="true"] .deck-tab-count {
   color: #21452c;
@@ -202,18 +202,18 @@
   gap: 10px;
   margin: 0;
   color: #45684d;
-  font: 500 11px/1.5 var(--classic-display);
+  font: 500 12px/1.5 var(--classic-display);
 }
 .deck-position > span {
   flex: none;
   color: #086447;
-  font: 500 10px/1.5 var(--font-mono);
+  font: 500 12px/1.5 var(--classic-display);
 }
 .deck-hint {
   flex-basis: 100%;
   margin: 0;
   color: #58715a;
-  font: 400 10px/1.6 var(--font-mono);
+  font: 400 12px/1.6 var(--classic-display);
 }
 .deck-hint-touch {
   display: none;
@@ -352,9 +352,7 @@
 .tcg-kicker {
   margin: 0 0 3px;
   color: var(--tcg-ink);
-  font: 600 8px/1.5 var(--font-mono);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font: 500 12px/1.4 var(--classic-display);
 }
 .tcg-title {
   margin: 0;
@@ -378,7 +376,7 @@
   border-radius: 4px;
   color: #486443;
   background: #f7f8e8;
-  font: 500 10px/1.5 var(--font-mono);
+  font: 500 12px/1.5 var(--font-mono);
 }
 .tcg-date-stamp svg {
   flex: none;
@@ -676,7 +674,7 @@
 .tcg-skill-group h5 {
   margin: 0 0 6px;
   color: #52684d;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   line-height: 1.4;
 }
@@ -922,7 +920,7 @@
   }
   .tcg-turn-button {
     padding-inline: 9px;
-    font-size: 11px;
+    font-size: 12px;
   }
 }
 @media (prefers-reduced-motion: reduce) {

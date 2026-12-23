@@ -150,7 +150,7 @@
   margin-top: 11px;
   padding-inline: 5px;
   color: #577049;
-  font: 400 11px/1.7 var(--classic-display);
+  font: 400 12px/1.7 var(--classic-display);
 }
 .contact-paper-copy {
   display: inline-flex;
@@ -161,7 +161,7 @@
   min-height: 44px;
   border-radius: 999px;
   color: #165c3d;
-  font: 650 11px/1.5 var(--classic-display);
+  font: 650 12px/1.5 var(--classic-display);
   transition: background 180ms ease;
 }
 .contact-paper-copy:hover {
@@ -188,7 +188,7 @@
   gap: 9px;
   min-height: 44px;
   color: #1d5d40;
-  font: 600 11px/1.6 var(--font-mono);
+  font: 600 12px/1.6 var(--classic-display);
 }
 .contact-paper-bottom nav a > span[aria-hidden="true"] {
   transition: transform 180ms ease;

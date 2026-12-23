@@ -258,16 +258,16 @@ export default function Portfolio() {
             >
               {tab.id === "profile" ? (
                 <>
-                  <ProfilePanel openProjects={openProjects} />
+                  <ProfilePanel
+                    openProjects={openProjects}
+                    openExperience={() => navigate("experience")}
+                  />
                   <section
                     id="life-in-pictures"
                     className="classic-contact classic-offduty"
                     aria-labelledby="offduty-title"
                   >
                     <header className="border-t border-zinc-200 pt-10 pb-6 dark:border-zinc-800">
-                      <p className="font-mono text-xs tracking-wider text-zinc-400 uppercase dark:text-zinc-500">
-                        Beyond the code
-                      </p>
                       <h2 id="offduty-title" className="classic-contact-title">
                         Off the <em>clock.</em>
                       </h2>

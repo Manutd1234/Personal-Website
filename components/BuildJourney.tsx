@@ -132,7 +132,6 @@ export default function BuildJourney({
     >
       <header className="builder-workbench-heading">
         <div>
-          <p className="classic-kicker">How I build</p>
           <h2 id={`${prefix}-title`}>From a question to a <em>working system.</em></h2>
           <p className="journey-mindset">I turn requirements into clear interfaces, tested features and reliable releases.</p>
         </div>

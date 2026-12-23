@@ -302,8 +302,8 @@ export default function OffDutyPanel() {
       >
         <div className="life-portrait-margin" aria-hidden="true">
           <span>
-            A FEW THINGS
-            <br />I COME BACK TO.
+            A few things
+            <br />I come back to.
           </span>
           <span className="life-portrait-handnote">Life, in between.</span>
         </div>
@@ -360,6 +360,7 @@ export default function OffDutyPanel() {
                   aria-hidden="true"
                 >
                   <img
+                    loading="lazy"
                     src={asset(current.preview ?? current.src)}
                     srcSet={
                       current.preview && current.previewWidth

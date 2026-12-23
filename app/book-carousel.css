@@ -1260,14 +1260,14 @@
   display: inline-flex;
   min-height: 44px;
   align-items: center;
-  font: 600 11px/1.6 var(--book-display);
+  font: 600 12px/1.6 var(--book-display);
   text-decoration: underline;
   text-underline-offset: 4px;
 }
 .book-carousel :is(.book-project-photo, .book-team-photos) figcaption {
   margin-top: 8px;
   color: var(--book-muted);
-  font: 400 10px/1.8 var(--book-display);
+  font: 400 12px/1.8 var(--book-display);
 }
 .book-carousel .book-team-photos {
   margin-top: 26px;
@@ -1297,7 +1297,7 @@
   gap: 8px;
   margin-top: 12px;
   color: var(--classic-green);
-  font: 600 11px var(--classic-display);
+  font: 600 12px var(--classic-display);
   text-decoration: underline;
   text-underline-offset: 4px;
 }
@@ -1471,6 +1471,6 @@
 @container project-books (max-width: 480px) {
   .book-carousel .book-project-picker select {
     padding-left: 8px;
-    font-size: 11px;
+    font-size: 12px;
   }
 }

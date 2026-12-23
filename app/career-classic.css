@@ -58,7 +58,7 @@
   border-radius: 50%;
   color: #355c40;
   background: #dfead9;
-  font: 400 10px/1.2 var(--font-mono);
+  font: 400 12px/1.2 var(--classic-display);
 }
 .career-award-filters button:hover {
   background: #e0edda;
@@ -155,7 +155,7 @@
   border-radius: 999px;
   color: #58704e;
   background: #eef5e4;
-  font: 400 10px/1.5 var(--font-mono);
+  font: 400 12px/1.5 var(--classic-display);
   white-space: nowrap;
 }
 .career-award-group > summary > svg {
@@ -211,7 +211,7 @@
 }
 .career-award-heading time {
   color: #637059;
-  font: 400 10px/1.7 var(--font-mono);
+  font: 400 12px/1.7 var(--classic-display);
 }
 .career-award-detail {
   margin-top: 9px;
@@ -306,7 +306,7 @@
   }
   .career-group-count {
     padding: 4px 7px;
-    font-size: 9px;
+    font-size: 12px;
   }
   .career-group-description {
     padding: 16px 20px 0;

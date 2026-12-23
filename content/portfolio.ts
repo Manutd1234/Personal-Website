@@ -8,7 +8,7 @@ export const profile = {
   introduction:
     "I build across the stack, from market-data pipelines and AI research to the interfaces people use every day.",
   summary:
-    "I study Computer Science at NUS, with a second major in Mathematics and a minor in Economics. My work spans full-stack and AI engineering at Accenture, investment data at DAS Family Office, portfolio optimisation at NM Group, and quantitative research at AlgoTrade and Caerus, after software roles at CTES and a startup. Outside the code, I organise student events, volunteer, and bring the communication and ownership I learned as a signals commander during National Service.",
+    "I am a Computer Science and Mathematics double major at NUS. My work spans full-stack and AI engineering at Accenture, investment data at DAS Family Office, portfolio optimisation at NM Group, and quantitative research at AlgoTrade and Caerus, after software roles at CTES and a startup. Outside the code, I organise student events, volunteer, and bring the communication and ownership I learned as a signals commander during National Service.",
   coreSkills: [
     "Applied AI",
     "Quantitative research",
@@ -25,7 +25,7 @@ export const profile = {
   ],
   location: "Singapore",
   education:
-    "Computer Science @ NUS · Mathematics second major · Economics minor",
+    "Computer Science and Mathematics double major @ NUS",
   focus: "Applied AI · Quant systems · Product engineering",
   availability: "Open to engineering, AI & quant opportunities",
   email: "ianwangsa2@gmail.com",
@@ -335,6 +335,7 @@ export const projectArchive = [
   ...expandedProjects,
 ];
 
+// `current` lists a role under "Right now" on Profile; remove it when the role ends.
 export const experience = [
   {
     company: "Accenture",
@@ -343,6 +344,7 @@ export const experience = [
     role: "Full Stack Engineer Intern · Microservices & AI",
     location: "Singapore",
     dates: "Dec 2026 — Jan 2027",
+    current: true,
     summary:
       "Build client product features, test-data automation, and AI agents across React, Java, and Python services.",
     highlights: [
@@ -357,6 +359,7 @@ export const experience = [
     role: "Quantitative Research Intern",
     location: "Remote",
     dates: "Dec 2026 — Jan 2027",
+    current: true,
     summary:
       "Research how long gold-signal providers survive and whether XAUUSD reverses at round-number prices.",
     highlights: [
@@ -370,6 +373,7 @@ export const experience = [
     role: "Investment Data Analyst Intern",
     location: "Singapore",
     dates: "Dec 2026 — Jan 2027",
+    current: true,
     summary:
       "Build data pipelines, research dashboards, and portfolio analytics for global macro research.",
     highlights: [
@@ -384,6 +388,7 @@ export const experience = [
     role: "Quantitative Developer Intern · Portfolio Optimization",
     location: "Singapore",
     dates: "From Dec 2026",
+    current: true,
     summary:
       "Build portfolio allocation, backtesting, and market-data tools in Java, React, and TypeScript.",
     highlights: [
@@ -514,7 +519,7 @@ export const education = [
     credential: "Bachelor of Computing in Computer Science",
     dates: "Aug 2025 — Aug 2029 · Expected",
     bullets: [
-      "Second major in Mathematics; minor in Economics. Current GPA: 4.58 / 5.00.",
+      "Double major in Computer Science and Mathematics. Current GPA: 4.58 / 5.00.",
       "Programming and software coursework: Programming Methodology I (CS1101S), Programming Methodology II (CS2030S), Data Structures & Algorithms (CS2040S), Software Engineering (CS2103T), and Computer Organization (CS2100).",
       "Mathematics coursework: Discrete Structures (CS1231S), Calculus for Computing (MA1521), Linear Algebra for Computing (MA1522), and Probability & Statistics (ST2334).",
       "Other coursework: Introduction to Economic Analysis (EC1101E) and Design and Make (EG1311). Coursework includes current and past modules.",

@@ -64,7 +64,7 @@ html {
   margin-left: 7px;
   border-radius: 50%;
   background: #007f5b0b;
-  font: 400 9px var(--font-mono);
+  font: 400 12px var(--classic-display);
 }
 [aria-pressed="true"] > .project-filter-count {
   background: #ffffff24;
@@ -72,7 +72,7 @@ html {
 .project-result-count {
   margin: -8px 0 20px;
   color: var(--classic-muted);
-  font: 400 11px/1.7 var(--font-mono);
+  font: 400 12px/1.7 var(--classic-display);
 }
 .project-result-count strong {
   color: var(--classic-green);
@@ -104,9 +104,7 @@ html {
   display: block;
   margin: 0 0 4px;
   color: #507458;
-  font: 500 8px var(--font-mono);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font: 500 12px var(--classic-display);
 }
 .career-award-filters {
   display: grid;

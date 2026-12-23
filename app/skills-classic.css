@@ -131,7 +131,7 @@
   min-height: 44px;
   flex-shrink: 0;
   color: #22654f;
-  font: 600 11px var(--classic-display);
+  font: 600 12px var(--classic-display);
 }
 
 .skills-classic-result-bar button > span {
@@ -196,7 +196,7 @@
   border-radius: 10px;
   background: var(--skill-tint);
   color: var(--skill-accent);
-  font: 500 10px var(--font-mono);
+  font: 500 12px var(--classic-display);
 }
 
 .skills-classic-card h3 {
@@ -209,7 +209,7 @@
 .skills-classic-count {
   margin-left: auto;
   color: #79867d;
-  font: 400 10px var(--font-mono);
+  font: 400 12px var(--classic-display);
 }
 
 .skills-classic-card ul {
@@ -229,7 +229,7 @@
   background: var(--skill-tint);
   color: var(--skill-accent);
   overflow-wrap: anywhere;
-  font: 550 12px/1.55 var(--font-mono);
+  font: 550 12px/1.55 var(--classic-display);
   transition:
     border-color 0.18s,
     box-shadow 0.18s;
@@ -294,8 +294,8 @@
 
 .skills-classic-languages dd {
   margin-top: 7px;
-  color: #65755b;
-  font: 400 11px/1.7 var(--classic-display);
+  color: #566650;
+  font: 400 12px/1.7 var(--classic-display);
 }
 
 .skills-classic-credentials {
@@ -319,7 +319,7 @@
   align-items: center;
   gap: 7px;
   color: #22654f;
-  font: 600 11px/1.6 var(--classic-display);
+  font: 600 12px/1.6 var(--classic-display);
   text-decoration: underline;
   text-decoration-color: #adc8a5;
   text-underline-offset: 4px;
@@ -361,7 +361,7 @@
   align-items: center;
   gap: 12px;
   color: #527b42;
-  font: 500 10px/1.5 var(--font-mono);
+  font: 500 12px/1.5 var(--classic-display);
 }
 
 .skills-classic-issuer-count svg {
@@ -413,18 +413,18 @@
 .skills-classic-issuer li > div > p {
   flex-shrink: 0;
   padding-top: 2px;
-  color: #738069;
-  font: 400 9px/1.7 var(--font-mono);
+  color: #5b6852;
+  font: 400 12px/1.7 var(--classic-display);
 }
 
 .skills-classic-credential-detail {
   margin-top: 5px;
   color: #73765a;
-  font: 400 11px/1.7 var(--classic-display);
+  font: 400 12px/1.7 var(--classic-display);
 }
 
 .skills-classic-issuer li > a {
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .credential-provider-mark {
@@ -483,7 +483,7 @@
   align-items: center;
   gap: 6px;
   color: #22654f;
-  font: 600 10px/1.6 var(--classic-display);
+  font: 600 12px/1.6 var(--classic-display);
   text-decoration: underline;
   text-decoration-color: #adc8a5;
   text-underline-offset: 4px;
@@ -541,7 +541,7 @@
   display: block;
   margin-top: 3px;
   color: var(--classic-muted);
-  font: 400 11px/1.7 var(--classic-display);
+  font: 400 12px/1.7 var(--classic-display);
 }
 
 .skills-classic-disclosure {
@@ -749,7 +749,7 @@
 
   .skills-classic-card li {
     padding: 7px 10px;
-    font-size: 11px;
+    font-size: 12px;
   }
 
   .skills-classic-languages dl {

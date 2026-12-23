@@ -380,6 +380,7 @@ const Book = memo(function Book({
               src={asset(media.src)}
               width={1280}
               height={800}
+              loading="lazy"
               decoding="async"
               draggable={false}
             /> : <span className="book-cover-mark">{design.mark}</span>}

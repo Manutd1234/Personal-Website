@@ -328,8 +328,8 @@ const details: Readonly<Record<string, CardDetails>> = {
     logo: "nus",
     moves: [
       move(
-        "CS × Math × Econ",
-        "Computer Science with a second major in Mathematics and a minor in Economics; GPA **4.58 / 5.00**.",
+        "CS × Math",
+        "Double major in Computer Science and Mathematics; GPA **4.58 / 5.00**.",
       ),
       move(
         "Industry Programmes",

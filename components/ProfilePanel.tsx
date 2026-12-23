@@ -4,15 +4,17 @@ import { motion, useMotionValue, useSpring } from "framer-motion";
 import { ArrowDown, ArrowDownToLine, ArrowUpRight, Mail } from "lucide-react";
 import { type PointerEvent } from "react";
 import { Github, Linkedin } from "./BrandIcons";
-import { profile } from "@/content/portfolio";
+import { experience, profile } from "@/content/portfolio";
 import { asset } from "@/content/paths";
 import RoleIntro from "./RoleIntro";
 import BuildJourney from "./BuildJourney";
 
 export default function ProfilePanel({
   openProjects,
+  openExperience,
 }: {
   openProjects: (projectTitle?: string) => void;
+  openExperience: () => void;
 }) {
   const reduced = useMotionPreference();
   const x = useMotionValue(0),
@@ -34,15 +36,15 @@ export default function ProfilePanel({
               <span aria-hidden="true" />
               {profile.availability}
             </p>
-            <p className="classic-location">
-              Computer Science at NUS · Singapore
-            </p>
             <h1 id="hero-title">
               Ian Abiel
               <br />
               <em>Wangsa.</em>
             </h1>
             <RoleIntro />
+            <p className="classic-location">
+              Computer Science and Mathematics at NUS, Singapore
+            </p>
             <p className="classic-intro">{profile.introduction}</p>
             <div className="classic-actions">
               <button
@@ -111,21 +113,36 @@ export default function ProfilePanel({
       <section className="classic-about" aria-labelledby="about-title">
         <div>
           <h2 id="about-title">About me</h2>
+          <div className="classic-now">
+            <h3>Right now</h3>
+            <ul>
+              {experience
+                .filter((job) => job.current)
+                .map((job) => (
+                  <li key={job.company}>
+                    <strong>{job.company}</strong>
+                    <span>{job.role.split(" · ")[0]}</span>
+                  </li>
+                ))}
+            </ul>
+            <button type="button" onClick={openExperience}>
+              See all experience
+            </button>
+          </div>
         </div>
         <div className="classic-about-copy">
           <p>
-            I study Computer Science at NUS, with a second major in Mathematics
-            and a minor in Economics. I enjoy following a problem from raw data
-            to something people can use. My work spans software engineering,
-            applied AI and quantitative systems, from market-data pipelines to
-            everyday web and mobile tools.
+            I am a Computer Science and Mathematics double major at NUS. I
+            enjoy following a problem from raw data to something people can
+            use. My work spans software engineering, applied AI and quantitative
+            systems, from market-data pipelines to everyday web and mobile
+            tools.
           </p>
           <p>
             I like connecting the whole system: the data, the backend and the
-            interface. I am now building full-stack and AI tools at Accenture,
-            and portfolio analytics at DAS Family Office and NM Group. Before
-            that, I worked on recruitment portals and sourcing automation at
-            CTES, and market-data infrastructure and backtests at Caerus.
+            interface. Before my current roles, I worked on recruitment portals
+            and sourcing automation at CTES, and market-data infrastructure and
+            backtests at Caerus.
             Across my projects, I care about the details that make software
             dependable—clear behavior, useful feedback, testing and recovery
             when something goes wrong.

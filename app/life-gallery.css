@@ -83,7 +83,7 @@
   background: var(--sticker-bg);
 }
 .offduty-hobby-count {
-  font: 500 10px var(--font-mono);
+  font: 500 12px var(--classic-display);
   opacity: 0.7;
 }
 .offduty-actions {
@@ -143,7 +143,7 @@
 }
 .offduty-autoplay-state {
   min-width: 19px;
-  font: 500 10px var(--font-mono);
+  font: 500 12px var(--classic-display);
   opacity: 0.7;
 }
 .offduty-shuffle {
@@ -303,7 +303,7 @@
 .offduty-credits {
   margin-top: 12px;
   color: var(--classic-muted);
-  font: 400 9px/1.6 var(--font-mono);
+  font: 400 12px/1.6 var(--classic-display);
 }
 .offduty-credits a,
 .life-lightbox-credit {
@@ -314,7 +314,7 @@
   display: inline-block;
   margin-top: 6px;
   color: var(--classic-muted);
-  font: 400 9px/1.5 var(--font-mono);
+  font: 400 12px/1.5 var(--classic-display);
 }
 .offduty :is(button, a):focus-visible,
 .life-lightbox button:focus-visible {
@@ -350,7 +350,7 @@
 }
 .life-lightbox-heading p {
   color: #5c745a;
-  font: 500 10px/1.7 var(--font-mono);
+  font: 500 12px/1.7 var(--classic-display);
 }
 .life-lightbox-heading button,
 .life-lightbox-navigation button {
@@ -569,7 +569,7 @@
   .offduty-hobby {
     gap: 6px;
     padding-right: 11px;
-    font-size: 11px;
+    font-size: 12px;
   }
   .offduty-hobby-icon {
     width: 26px;
@@ -649,7 +649,8 @@
   position: relative;
   aspect-ratio: 1.08;
   overflow: hidden;
-  background: #e9e8dd;
+  /* Landscape photos sit on the print's own paper, not grey bars. */
+  background: transparent;
 }
 .life-portrait-slide {
   position: absolute;
@@ -706,11 +707,10 @@
   display: flex;
   flex-direction: column;
   gap: 35px;
-  color: #7d8877;
+  color: var(--classic-muted);
 }
 .life-portrait-margin > span:first-child {
-  font: 400 9px/1.8 var(--font-mono);
-  letter-spacing: 0.1em;
+  font: 400 13px/1.6 var(--classic-display);
 }
 .life-portrait-handnote {
   max-width: 110px;
@@ -733,9 +733,6 @@
   box-shadow:
     1px 4px 0 #68755d,
     0 18px 32px #0003;
-}
-.dark .life-portrait-image {
-  background: #cfd6c7;
 }
 .dark .life-portrait-sticker {
   border-color: #e6e8dc;

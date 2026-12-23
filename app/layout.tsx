@@ -45,7 +45,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://manutd1234.github.io"),
   title: "Ian Abiel Wangsa — Systems, AI & things in between",
   description:
-    "Computer Science at NUS. Selected projects, engineering experience, quantitative research, and a little life outside the code.",
+    "Computer Science and Mathematics at NUS. Selected projects, engineering experience, quantitative research, and a little life outside the code.",
   alternates: { canonical: `${basePath}/` },
   icons: { icon: `${basePath}/favicon.svg` },
   openGraph: {

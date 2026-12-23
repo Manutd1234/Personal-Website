@@ -7,7 +7,7 @@ const roles = [
   "a software builder",
   "an AI enthusiast",
   "a quant researcher",
-  "a Computer Science student",
+  "a CS and Math double major",
   "a Manchester United fan",
   "a former signals commander",
   "an Eunoia softball alumnus",

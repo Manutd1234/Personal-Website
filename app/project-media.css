@@ -26,7 +26,7 @@
   gap: 3px;
 }
 .reader-module-gallery small {
-  font: 10px/1.5 var(--font-mono, monospace);
+  font: 12px/1.5 var(--classic-display);
   color: #61755d;
 }
 .reader-module-gallery strong { font-size: 14px; line-height: 1.35; }
