@@ -13,59 +13,10 @@ import { projectStories } from "@/content/project-stories";
 import type { ProjectPoint } from "@/content/project-stories";
 import { teamMoments } from "@/content/media";
 import { asset } from "@/content/paths";
+import ProjectSourceLink, { isReport } from "./ProjectSourceLink";
 import { BookClosingContext, OpeningContext, OpeningNotes, openingPageTitles } from "./ProjectBookOpening";
 import "@/app/project-book-reader.css";
 import "@/app/project-media.css";
-
-const isReport = (url: string) => /\.pdf(?:$|[?#])/i.test(url);
-
-function SourceIcon({ report = false }: { report?: boolean }) {
-  return (
-    <svg
-      aria-hidden="true"
-      className="size-4 shrink-0"
-      fill="none"
-      stroke="currentColor"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      strokeWidth="1.6"
-      viewBox="0 0 24 24"
-    >
-      {report ? (
-        <path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9m-6-6 6 6m-6-6v6h6M8 13h8m-8 4h5" />
-      ) : (
-        <path d="m8 7-5 5 5 5m8-10 5 5-5 5m-3-13-2 20" />
-      )}
-    </svg>
-  );
-}
-
-function SourceLink({ source, title }: { source: Source; title: string }) {
-  const report = isReport(source.url);
-  const label = report ? "Case study" : "Source code";
-  const visibleLabel = source.label?.replace(/\s*\(private\)/i, "") || label;
-  const privateSource = source.visibility === "private";
-  return (
-    <div className="min-w-0">
-      <a
-        aria-label={`${label}: ${title}${source.label ? ` — ${source.label}` : ""}${privateSource ? " (private, access required)" : ""}`}
-        className="inline-flex min-h-11 max-w-full items-center gap-2 rounded-sm text-sm font-semibold text-emerald-800 underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-emerald-700 dark:text-emerald-300"
-        href={source.url}
-        rel="noreferrer"
-        target="_blank"
-      >
-        <SourceIcon report={report} />
-        {visibleLabel}
-        <span aria-hidden="true">↗</span>
-      </a>
-      {privateSource ? (
-        <p className="mt-1.5 text-xs font-medium text-amber-800 dark:text-amber-300">
-          Private · access required
-        </p>
-      ) : null}
-    </div>
-  );
-}
 
 function ProjectSources({ project }: { project: Project }) {
   const sources: Source[] = [];
@@ -98,7 +49,7 @@ function ProjectSources({ project }: { project: Project }) {
   return (
     <div className="space-y-3 border-t border-emerald-950/10 pt-3 dark:border-white/10">
       <div className="flex flex-wrap items-start gap-x-6 gap-y-3">
-        {primary ? <SourceLink source={primary} title={project.title} /> : null}
+        {primary ? <ProjectSourceLink source={primary} title={project.title} /> : null}
         {project.live ? (
           <a
             aria-label={`Live demo: ${project.title}`}
@@ -126,7 +77,7 @@ function ProjectSources({ project }: { project: Project }) {
           </summary>
           <div className="mt-3 space-y-4 border-l-2 border-emerald-100 pl-3 dark:border-emerald-900">
             {additional.map((source) => (
-              <SourceLink
+              <ProjectSourceLink
                 key={source.url}
                 source={source}
                 title={project.title}

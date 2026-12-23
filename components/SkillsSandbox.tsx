@@ -786,9 +786,9 @@ export default function SkillsSandbox({
       aria-labelledby={`${prefix}-title`}
       aria-describedby={`${prefix}-instructions`}
     >
-      <h3 className="sr-only" id={`${prefix}-title`}>
+      <h2 className="sr-only" id={`${prefix}-title`}>
         Skills board
-      </h3>
+      </h2>
       <p className="sr-only" id={`${prefix}-instructions`}>
         {skills.length} skills across {skillGroups.length} categories.{" "}
         {still

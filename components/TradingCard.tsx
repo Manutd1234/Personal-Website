@@ -429,7 +429,7 @@ export default function TradingCard({
         tabIndex={tabbable ? 0 : -1}
         aria-controls={`${nameId}-story`}
         aria-expanded={flipped}
-        aria-label={flipped ? `Return to ${card.org} highlights` : `Read the full story: ${card.org}`}
+        aria-label={flipped ? `Back to highlights: ${card.org}` : `Read story: ${card.org}`}
         onClick={() => showFace(flipped ? false : true)}
       >
         {flipped ? (

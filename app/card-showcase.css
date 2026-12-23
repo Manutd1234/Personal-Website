@@ -864,14 +864,20 @@
     padding: 0 12px 18px;
   }
   .deck-nav {
+    flex: 1 1 100%;
+    justify-content: center;
     gap: 6px;
   }
   .deck-dots {
+    flex: 1;
     min-width: 0;
     flex-wrap: nowrap;
   }
   .deck-dots button {
-    width: 13px;
+    flex: 1 1 13px;
+    width: auto;
+    max-width: 24px;
+    height: 44px;
   }
   .deck-dots button::before {
     width: 6px;

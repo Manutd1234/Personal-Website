@@ -9,6 +9,7 @@ import ProfilePanel from "./ProfilePanel";
 import ContactPanel from "./ContactPanel";
 import OffDutyPanel from "./OffDutyPanel";
 import { warmAwardLogos } from "./TrophyRoom";
+import { useToday } from "./useToday";
 
 const tabs = [
   {
@@ -187,7 +188,7 @@ export default function Portfolio() {
               }}
               aria-label="Ian Wangsa, back to top"
             >
-              <span>IW</span>
+              <span aria-hidden="true">IW</span>
               <span className="classic-wordmark-text">Ian Wangsa</span>
             </a>
             <nav aria-label="Primary navigation">
@@ -325,7 +326,7 @@ export default function Portfolio() {
           </section>
         </main>
         <footer className="classic-shell classic-footer">
-          <p>© 2026 Ian Abiel Wangsa</p>
+          <p>© {useToday().slice(0, 4)} Ian Abiel Wangsa</p>
           <button
             onClick={() =>
               window.scrollTo({

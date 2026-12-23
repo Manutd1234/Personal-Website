@@ -1,4 +1,10 @@
+import type { Metadata } from "next";
 import Link from "next/link";
+
+export const metadata: Metadata = {
+  title: "Page not found — Ian Abiel Wangsa",
+};
+
 export default function NotFound() {
   return (
     <main className="mx-auto max-w-4xl px-6 py-32 sm:px-8">
