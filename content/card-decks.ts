@@ -156,8 +156,66 @@ export type Deck = {
 
 const move = (name: string, text: string): CardMove => ({ name, text });
 
-// Keyed by company, school or organisation name in portfolio.ts.
+// Keyed by company, school or organisation name in portfolio.ts, or by the
+// record's cardKey when one organisation has more than one role.
 const details: Readonly<Record<string, CardDetails>> = {
+  "Accenture · Full Stack": {
+    type: "systems",
+    title: "Full Stack Engineer Intern",
+    logo: "accenture",
+    moves: [
+      move(
+        "Test Data Automation",
+        "Built a React/FastAPI tool running internal test-data jobs on up to **50 workers**.",
+      ),
+      move(
+        "LLM Agents",
+        "Built Python agents for functional specs, QA and product work, with MCP and guardrails.",
+      ),
+    ],
+  },
+  AlgoTrade: {
+    type: "systems",
+    title: "Quant Research Intern",
+    moves: [
+      move(
+        "Survival Modelling",
+        "Modelled gold-signal provider survival with logistic regression and selection-bias checks.",
+      ),
+      move(
+        "Reversal Testing",
+        "Tested XAUUSD round-number reversals with placebo grids, block bootstrap and Holm correction.",
+      ),
+    ],
+  },
+  "DAS Family Office": {
+    type: "systems",
+    title: "Investment Data Analyst",
+    moves: [
+      move(
+        "Macro Research",
+        "Analysed CSV and Bloomberg Terminal data for returns, volatility and drawdowns.",
+      ),
+      move(
+        "Portfolio Analytics",
+        "Enhanced screening, backtests and portfolio proposals with CVaR, HRP and NCO.",
+      ),
+    ],
+  },
+  "NM Group": {
+    type: "systems",
+    title: "Quant Developer Intern",
+    moves: [
+      move(
+        "Markowitz Allocation",
+        "Implemented portfolio allocation with risk-aversion inputs and fully invested weight checks.",
+      ),
+      move(
+        "Out-of-Sample Backtests",
+        "Compared rolling-window rebalancing with equal weight on drawdowns and Sharpe ratios.",
+      ),
+    ],
+  },
   "Caerus Global Management": {
     type: "systems",
     title: "Quant Summer Analyst",
@@ -169,7 +227,7 @@ const details: Readonly<Record<string, CardDetails>> = {
       ),
       move(
         "Lead-Lag Arbitrage",
-        "Measured a **0.7–0.8 s** market lead-lag and tested signal decay after fees and latency.",
+        "Measured a **0.7–0.8 s** Binance lead over Hyperliquid, and found that fees erased the edge.",
       ),
     ],
   },
@@ -180,8 +238,8 @@ const details: Readonly<Record<string, CardDetails>> = {
     stealth: true,
     moves: [
       move(
-        "Dashboards & Fixes",
-        "Built SQL/Grafana product dashboards; shipped fixes across sign-in, messaging, calendar sync and iOS.",
+        "React Native App",
+        "Built a TypeScript mobile app with Go APIs and TanStack Query caching, tested with Vitest.",
       ),
       move(
         "Flow Validation",
@@ -196,7 +254,7 @@ const details: Readonly<Record<string, CardDetails>> = {
     moves: [
       move(
         "Full-Stack Portals",
-        "Implemented React/TypeScript portals, Express APIs, PostgreSQL migrations and Cognito access controls.",
+        "Implemented React/TypeScript portals and Express APIs with Cognito role checks and Redis caching.",
       ),
       move(
         "BM25 Talent Ranking",
@@ -206,12 +264,12 @@ const details: Readonly<Record<string, CardDetails>> = {
   },
   Accenture: {
     type: "systems",
-    title: "Application Engineer Intern",
+    title: "AI Application Engineer",
     logo: "accenture",
     moves: [
       move(
-        "Hybrid Retrieval",
-        "Built hybrid BGE/BM25 retrieval over code and logs, with Git and Azure DevOps workflows.",
+        "Incident Triage",
+        "Built a tool where Claude agents trace code and logs using hybrid BM25 and embedding retrieval.",
       ),
       move(
         "Agentic Test Gen",
@@ -271,7 +329,7 @@ const details: Readonly<Record<string, CardDetails>> = {
     moves: [
       move(
         "CS × Math × Econ",
-        "Computer Science with a second major in Mathematics and a minor in Economics; GPA **4.50 / 5.00**.",
+        "Computer Science with a second major in Mathematics and a minor in Economics; GPA **4.58 / 5.00**.",
       ),
       move(
         "Industry Programmes",
@@ -673,14 +731,26 @@ const details: Readonly<Record<string, CardDetails>> = {
 // Education, CCA and service skills describe practice in the documented courses
 // and activities; they are not claims of certification or expert proficiency.
 const skillsLearned: Readonly<Record<string, FiveSkills>> = {
+  "Accenture · Full Stack": [
+    "React / TypeScript", "Java / Spring Boot", "FastAPI / PostgreSQL", "LLM agents / MCP", "Docker / Terraform",
+  ],
+  AlgoTrade: [
+    "Python / pandas", "Survival modelling", "Block bootstrap", "Multiple-testing correction", "Market-data validation",
+  ],
+  "DAS Family Office": [
+    "pandas / NumPy", "Bloomberg Terminal data", "SQLite ETL / REST APIs", "React / Flask dashboards", "CVaR / HRP / NCO",
+  ],
+  "NM Group": [
+    "Java 21 APIs", "React / TypeScript", "Markowitz optimisation", "Out-of-sample backtesting", "Caching / Cloud Run",
+  ],
   "Caerus Global Management": [
     "Python / WebSockets", "L2 order-book reconstruction", "pandas / NumPy", "Market-data ETL", "Execution-aware backtesting",
   ],
   "Stealth Startup": [
-    "React Native / TypeScript", "React / Next.js", "Playwright E2E testing", "SQL / Grafana", "REST API validation",
+    "React Native / TypeScript", "React / Next.js", "Go APIs", "Playwright E2E testing", "SQL / Grafana",
   ],
   "CTES Consulting": [
-    "React / TypeScript", "Node.js / Express", "PostgreSQL / AWS Cognito", "Python / BM25 retrieval", "Docker / GitHub Actions",
+    "React / TypeScript", "Node.js / Express", "PostgreSQL / AWS Cognito", "Python / BM25 / Bedrock", "Docker / GitHub Actions",
   ],
   Accenture: [
     "Python / BGE / BM25", "Java / PEGA", "MCP / agent-assisted testing", "Git / Azure DevOps", "Flask / Playwright",
@@ -787,6 +857,10 @@ const skillsLearned: Readonly<Record<string, FiveSkills>> = {
 // remainder are soft skills. This keeps five skills per card without implying
 // that sports, event operations or community membership involved software work.
 const skillFocus: Readonly<Record<string, SkillFocus>> = {
+  "Accenture · Full Stack": { label: "Technical skills", count: 5 },
+  AlgoTrade: { label: "Technical skills", count: 5 },
+  "DAS Family Office": { label: "Technical skills", count: 5 },
+  "NM Group": { label: "Technical skills", count: 5 },
   "Caerus Global Management": { label: "Technical skills", count: 5 },
   "Stealth Startup": { label: "Technical skills", count: 5 },
   "CTES Consulting": { label: "Technical skills", count: 5 },
@@ -813,6 +887,14 @@ const skillFocus: Readonly<Record<string, SkillFocus>> = {
 
 // Context from the original role browser remains on the card backs.
 const engineeringNotes: Readonly<Record<string, string>> = {
+  "Accenture · Full Stack":
+    "Work covers client features, internal test tooling, and AI agents.",
+  AlgoTrade:
+    "Placebo price grids show whether round numbers differ from any other level.",
+  "DAS Family Office":
+    "Fund and strategy reviews can resume after a stop and pass through approval gates.",
+  "NM Group":
+    "Every optimised portfolio is compared with a simple equal-weight one.",
   "Caerus Global Management":
     "Research started with sequence-checked, recoverable market data.",
   "Stealth Startup":
@@ -831,6 +913,7 @@ const engineeringNotes: Readonly<Record<string, string>> = {
 
 type SourceRecord = {
   org: string;
+  key?: string;
   role: string;
   dates: string;
   location?: string;
@@ -870,14 +953,15 @@ function buildDeck(
     id,
     label,
     cards: records.map((record, index) => {
-      const card = details[record.org] ?? fallbackDetails(id, record);
-      const skills = skillsLearned[record.org];
-      const focus = skillFocus[record.org];
+      const key = record.key ?? record.org;
+      const card = details[key] ?? fallbackDetails(id, record);
+      const skills = skillsLearned[key];
+      const focus = skillFocus[key];
       if (!skills) {
-        throw new Error(`Add five evidence-based skills for ${record.org}.`);
+        throw new Error(`Add five evidence-based skills for ${key}.`);
       }
       if ((id === "work" || id === "community") && !focus) {
-        throw new Error(`Group technical/practical and soft skills for ${record.org}.`);
+        throw new Error(`Group technical/practical and soft skills for ${key}.`);
       }
       return {
         id: `${id}-${index}`,
@@ -895,7 +979,7 @@ function buildDeck(
         bullets: record.bullets,
         skills,
         skillFocus: focus,
-        note: engineeringNotes[record.org],
+        note: engineeringNotes[key],
         certificates: card.certificates ?? [],
       };
     }),
@@ -922,6 +1006,7 @@ export const decks: readonly Deck[] = [
     "Experience",
     experience.map((record) => ({
       org: record.company,
+      key: record.cardKey,
       role: record.role,
       dates: record.dates,
       location: record.location,

@@ -8,7 +8,7 @@ export const profile = {
   introduction:
     "I build across the stack, from market-data pipelines and AI research to the interfaces people use every day.",
   summary:
-    "I study Computer Science at NUS, with a second major in Mathematics and a minor in Economics. My work spans quantitative research at Caerus, product engineering at a startup, automation at CTES, and AI developer tools at Accenture. Outside the code, I organise student events, volunteer, and bring the communication and ownership I learned as a signals commander during National Service.",
+    "I study Computer Science at NUS, with a second major in Mathematics and a minor in Economics. My work spans full-stack and AI engineering at Accenture, investment data at DAS Family Office, portfolio optimisation at NM Group, and quantitative research at AlgoTrade and Caerus, after software roles at CTES and a startup. Outside the code, I organise student events, volunteer, and bring the communication and ownership I learned as a signals commander during National Service.",
   coreSkills: [
     "Applied AI",
     "Quantitative research",
@@ -38,7 +38,7 @@ export const impactStats = [
   { value: "1st", label: "BrainHack TIL-AI · Novice" },
   { value: "0.7–0.8s", label: "Measured market lead-lag" },
   { value: "<30m", label: "Incident testing turnaround" },
-  { value: "4.50", label: "NUS GPA / 5.00" },
+  { value: "4.58", label: "NUS GPA / 5.00" },
 ];
 
 // Titles are shared with the authentic media catalogue.
@@ -337,6 +337,77 @@ export const projectArchive = [
 
 export const experience = [
   {
+    company: "Accenture",
+    // Two Accenture roles share one company name; this picks the right card.
+    cardKey: "Accenture · Full Stack",
+    role: "Full Stack Engineer Intern · Microservices & AI",
+    location: "Singapore",
+    dates: "Dec 2026 — Jan 2027",
+    summary:
+      "Build client product features, test-data automation, and AI agents across React, Java, and Python services.",
+    highlights: [
+      "Built React and TypeScript features with Java Spring Boot REST APIs backed by MSSQL.",
+      "Built a Dockerized React/FastAPI tool that runs internal test-data jobs on up to 50 workers, with PostgreSQL progress tracking and Azure DevOps CI/CD.",
+      "Built Python LLM agents for functional specs, QA, and product work, with MCP, guardrails, and Tesseract OCR for document context.",
+      "Built internal project search that fuses BM25 and BGE-M3 embedding results before cross-encoder reranking.",
+    ],
+  },
+  {
+    company: "AlgoTrade",
+    role: "Quantitative Research Intern",
+    location: "Remote",
+    dates: "Dec 2026 — Jan 2027",
+    summary:
+      "Research how long gold-signal providers survive and whether XAUUSD reverses at round-number prices.",
+    highlights: [
+      "Collected and validated MQL5, cTrader, and archived gold-signal data with Python, pandas, and openpyxl.",
+      "Modelled provider survival with logistic regression, Wilson intervals, and cohort selection-bias checks.",
+      "Tested round-number reversals on two feeds of daily, hourly, and minute bars, using shifted-grid placebos, block bootstrap, and Holm correction.",
+    ],
+  },
+  {
+    company: "DAS Family Office",
+    role: "Investment Data Analyst Intern",
+    location: "Singapore",
+    dates: "Dec 2026 — Jan 2027",
+    summary:
+      "Build data pipelines, research dashboards, and portfolio analytics for global macro research.",
+    highlights: [
+      "Analysed CSV and Bloomberg Terminal data in pandas and NumPy for returns, volatility, and drawdowns.",
+      "Built SQLite ETL and Python REST APIs for resumable fund and strategy reviews with approval gates.",
+      "Built React, TypeScript, and Flask dashboards for news, positions, stress scenarios, and forecasts.",
+      "Enhanced screening, backtests, and portfolio proposals with CVaR, HRP, and NCO in SciPy.",
+    ],
+  },
+  {
+    company: "NM Group",
+    role: "Quantitative Developer Intern · Portfolio Optimization",
+    location: "Singapore",
+    dates: "From Dec 2026",
+    summary:
+      "Build portfolio allocation, backtesting, and market-data tools in Java, React, and TypeScript.",
+    highlights: [
+      "Implemented Markowitz allocation with aligned returns, risk-aversion inputs, and fully invested weight checks.",
+      "Compared rolling-window rebalancing against equal weight on out-of-sample equity, drawdowns, and Sharpe ratios.",
+      "Built Java 21 APIs and a React/TypeScript interface with input validation, CSV exports, and Cloud Run integration.",
+      "Optimised Coinbase data access with LRU, disk, and Cloud Storage caches.",
+    ],
+  },
+  {
+    company: "CTES Consulting",
+    role: "Software Engineer Intern",
+    location: "Singapore",
+    dates: "Jul — Dec 2026",
+    summary:
+      "Built recruitment portals and sourcing automation across frontend, backend, data, and AWS infrastructure.",
+    highlights: [
+      "Implemented React/TypeScript portals and Express APIs over PostgreSQL and S3, with Cognito role checks and Redis caching.",
+      "Reduced candidate profiling from 1–2 days to hours with Python document parsing and BM25 ranking.",
+      "Generated Bedrock AI candidate assessments with JSON-schema validation and deterministic fallbacks.",
+      "Automated Docker Compose deployments to EC2 through ECR with GitHub Actions and AWS OIDC.",
+    ],
+  },
+  {
     company: "Caerus Global Management",
     role: "Quantitative Summer Analyst · Apprenticeship",
     location: "Singapore",
@@ -345,42 +416,33 @@ export const experience = [
       "Built market-data infrastructure and execution-aware backtests for cross-venue quantitative research.",
     highlights: [
       "Reconstructed Binance and Hyperliquid L2 books on a 100 ms grid with sequence checks and feed recovery.",
-      "Measured a 0.7–0.8 second market lead-lag and tested signal decay after fees, latency, and market impact.",
+      "Measured a 0.7–0.8 second Binance lead over Hyperliquid, and found that fees erased the edge.",
+      "Backtested funding arbitrage to assess fees, slippage, and liquidity shocks.",
+      "Measured DEX concentration with Gini and HHI, and tested spoofing models on simulated data.",
     ],
   },
   {
     company: "Stealth Startup",
     role: "Product Engineer Intern",
     location: "Singapore",
-    dates: "Jul 2026 — Present",
+    dates: "Jul — Sep 2026",
     summary:
-      "Build product features, automated QA, and analytics across web and React Native mobile applications.",
+      "Built product features, automated QA, and analytics across web and React Native mobile applications.",
     highlights: [
+      "Built a React Native app in TypeScript with Go APIs and TanStack Query caching, tested with Vitest.",
       "Validated 23 authentication, onboarding, and authorization flows with Playwright and SQL assertions.",
-      "Built SQL/Grafana product dashboards and shipped fixes across sign-in, messaging, calendar sync, and iOS.",
-    ],
-  },
-  {
-    company: "CTES Consulting",
-    role: "Software Engineer Intern",
-    location: "Singapore",
-    dates: "Jul 2026 — Present",
-    summary:
-      "Build recruitment portals and sourcing automation across frontend, backend, data, and AWS infrastructure.",
-    highlights: [
-      "Implemented React/TypeScript portals, Express APIs, PostgreSQL migrations, and Cognito access controls.",
-      "Reduced candidate profiling from 1–2 days to hours with Python document parsing and BM25 ranking.",
+      "Automated DAU/MAU reports from Grafana with SQL and GitHub Actions, and shipped fixes across sign-in, messaging, and calendar sync.",
     ],
   },
   {
     company: "Accenture",
-    role: "Application Engineer Intern · Technology, Health & Public Services",
+    role: "AI Application Engineer Intern · Technology, Health & Public Services",
     location: "Singapore",
     dates: "Apr — Jul 2026",
     summary:
       "Developed AI tools for root-cause analysis and test generation alongside enterprise application support.",
     highlights: [
-      "Built hybrid BGE/BM25 retrieval over code and logs, with Git and Azure DevOps workflows.",
+      "Built an incident-triage tool where Claude agents trace code and logs, using hybrid BM25 and embedding retrieval over SharePoint and Azure DevOps evidence.",
       "Cut incident testing from days to under 30 minutes with agent-assisted test generation.",
     ],
   },
@@ -388,9 +450,9 @@ export const experience = [
     company: "D+A Strategies",
     role: "Quant Trainee · Apprenticeship",
     location: "Remote",
-    dates: "Mar 2026 — Present",
+    dates: "Mar — Nov 2026",
     summary:
-      "Research and backtest systematic strategies using Python, Backtrader, and financial time-series data.",
+      "Researched and backtested systematic strategies using Python, Backtrader, and financial time-series data.",
     highlights: [
       "Implemented ARIMA, Bollinger-band, and EMA-pullback strategies with pandas/NumPy feature pipelines.",
       "Evaluated Sharpe ratios, drawdowns, buy-and-hold benchmarks, and ATR-based stops.",
@@ -452,7 +514,7 @@ export const education = [
     credential: "Bachelor of Computing in Computer Science",
     dates: "Aug 2025 — Aug 2029 · Expected",
     bullets: [
-      "Second major in Mathematics; minor in Economics. Current GPA: 4.50 / 5.00.",
+      "Second major in Mathematics; minor in Economics. Current GPA: 4.58 / 5.00.",
       "Programming and software coursework: Programming Methodology I (CS1101S), Programming Methodology II (CS2030S), Data Structures & Algorithms (CS2040S), Software Engineering (CS2103T), and Computer Organization (CS2100).",
       "Mathematics coursework: Discrete Structures (CS1231S), Calculus for Computing (MA1521), Linear Algebra for Computing (MA1522), and Probability & Statistics (ST2334).",
       "Other coursework: Introduction to Economic Analysis (EC1101E) and Design and Make (EG1311). Coursework includes current and past modules.",
@@ -515,6 +577,7 @@ export const leadership = [
       "Supported competition leaderboards with SPY/QQQ benchmarks and Sharpe, Sortino and Calmar ratios.",
       "Contributed single-worker EC2 failover with Terraform, IB Gateway and DynamoDB leases with fencing tokens.",
       "Contributed stress dashboards for 19 crises and eight macro factors, with Greeks, payoff bounds and VaR/ES.",
+      "Contributed C++20 backtests using HMM regimes, Kalman pairs and LightGBM signals, checked for parity against NumPy.",
     ],
   },
   {
@@ -551,6 +614,7 @@ export const leadership = [
       "Built Pipeline/ColumnTransformer preprocessing with stratified 60/20/20 splits and cross-validation.",
       "Achieved 0.952 held-out HMEQ ROC-AUC with gradient boosting, validation-only model and threshold selection, and calibration checks.",
       "Built k-means, PCA, GMM and Isolation Forest pipelines as reproducible Jupyter experiments.",
+      "Forecast 21-day STI volatility with HAR, GARCH and XGBoost, evaluated on QLIKE and RMSE.",
     ],
   },
   {

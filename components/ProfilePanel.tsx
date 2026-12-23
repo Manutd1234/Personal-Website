@@ -122,8 +122,10 @@ export default function ProfilePanel({
           </p>
           <p>
             I like connecting the whole system: the data, the backend and the
-            interface. At Caerus, I worked on market-data infrastructure and
-            backtests; at CTES, recruitment portals and sourcing automation.
+            interface. I am now building full-stack and AI tools at Accenture,
+            and portfolio analytics at DAS Family Office and NM Group. Before
+            that, I worked on recruitment portals and sourcing automation at
+            CTES, and market-data infrastructure and backtests at Caerus.
             Across my projects, I care about the details that make software
             dependable—clear behavior, useful feedback, testing and recovery
             when something goes wrong.
