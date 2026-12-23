@@ -74,7 +74,7 @@ function borderedHull(matter: MatterLibrary, points: Vector[]) {
   // hull only reads coordinates, despite Matter's narrower declaration.
   const hull = matter.Vertices.hull(points as Vertex[]);
   // Flat curve segments do not need their own SAT axis. Bound contact cost
-  // for all 123 labels while keeping each painted silhouette's outer shape.
+  // for every label while keeping each painted silhouette's outer shape.
   while (hull.length > 16) {
     let remove = 0, smallest = Infinity;
     hull.forEach((point, index) => {
@@ -140,7 +140,7 @@ export function skillBoardHeight(sizes: readonly SkillSize[], width: number, vie
   const area = sizes.reduce((total, size) => total +
     (size.width + SKILL_COLLISION_PADDING * 2) * (size.height + SKILL_COLLISION_PADDING * 2), 0);
   const restingRoom = width >= 700
-    ? Math.max(330, Math.min(428, area / Math.max(1, width * 0.92) + 72))
+    ? Math.max(300, Math.min(428, area / Math.max(1, width * 0.92) + 72))
     : viewportHeight;
   return Math.ceil(Math.max(
     restingRoom,

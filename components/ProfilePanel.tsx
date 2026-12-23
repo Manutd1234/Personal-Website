@@ -2,12 +2,14 @@
 import { useMotionPreference } from "./useMotionPreference";
 import { motion, useMotionValue, useSpring } from "framer-motion";
 import { ArrowDown, ArrowDownToLine, ArrowUpRight, Mail } from "lucide-react";
-import { type PointerEvent } from "react";
+import type { PointerEvent } from "react";
 import { Github, Linkedin } from "./BrandIcons";
 import { experience, profile } from "@/content/portfolio";
 import { asset } from "@/content/paths";
+import { currentRoles } from "@/content/role-dates";
 import RoleIntro from "./RoleIntro";
 import BuildJourney from "./BuildJourney";
+import { useToday } from "./useToday";
 
 export default function ProfilePanel({
   openProjects,
@@ -17,6 +19,7 @@ export default function ProfilePanel({
   openExperience: () => void;
 }) {
   const reduced = useMotionPreference();
+  const rolesNow = currentRoles(experience, useToday());
   const x = useMotionValue(0),
     y = useMotionValue(0);
   const rotateX = useSpring(x, { stiffness: 180, damping: 24 }),
@@ -114,17 +117,19 @@ export default function ProfilePanel({
         <div>
           <h2 id="about-title" className="section-title">About <em>me.</em></h2>
           <div className="classic-now">
-            <h3>Right now</h3>
-            <ul>
-              {experience
-                .filter((job) => job.current)
-                .map((job) => (
-                  <li key={job.company}>
-                    <strong>{job.company}</strong>
-                    <span>{job.role.split(" · ")[0]}</span>
-                  </li>
-                ))}
-            </ul>
+            {rolesNow.length > 0 && (
+              <>
+                <h3>Right now</h3>
+                <ul>
+                  {rolesNow.map((job) => (
+                    <li key={job.company}>
+                      <strong>{job.company}</strong>
+                      <span>{job.role.split(" · ")[0]}</span>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
             <button type="button" onClick={openExperience}>
               See all experience
             </button>
@@ -140,9 +145,9 @@ export default function ProfilePanel({
           </p>
           <p>
             I like connecting the whole system: the data, the backend and the
-            interface. Before my current roles, I worked on recruitment portals
-            and sourcing automation at CTES, and market-data infrastructure and
-            backtests at Caerus.
+            interface. I have worked on recruitment portals and sourcing
+            automation at CTES, and market-data infrastructure and backtests at
+            Caerus.
             Across my projects, I care about the details that make software
             dependable—clear behavior, useful feedback, testing and recovery
             when something goes wrong.

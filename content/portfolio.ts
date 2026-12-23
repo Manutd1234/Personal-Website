@@ -335,7 +335,8 @@ export const projectArchive = [
   ...expandedProjects,
 ];
 
-// `current` lists a role under "Right now" on Profile; remove it when the role ends.
+// "Right now" on Profile reads `dates`: a role is listed from its first month to the
+// end of its last one. "From Dec 2026" stays until an end month is added.
 export const experience = [
   {
     company: "Accenture",
@@ -344,7 +345,6 @@ export const experience = [
     role: "Full Stack Engineer Intern · Microservices & AI",
     location: "Singapore",
     dates: "Dec 2026 — Jan 2027",
-    current: true,
     summary:
       "Build client product features, test-data automation, and AI agents across React, Java, and Python services.",
     highlights: [
@@ -359,7 +359,6 @@ export const experience = [
     role: "Quantitative Research Intern",
     location: "Remote",
     dates: "Dec 2026 — Jan 2027",
-    current: true,
     summary:
       "Research how long gold-signal providers survive and whether XAUUSD reverses at round-number prices.",
     highlights: [
@@ -373,7 +372,6 @@ export const experience = [
     role: "Investment Data Analyst Intern",
     location: "Singapore",
     dates: "Dec 2026 — Jan 2027",
-    current: true,
     summary:
       "Build data pipelines, research dashboards, and portfolio analytics for global macro research.",
     highlights: [
@@ -388,7 +386,6 @@ export const experience = [
     role: "Quantitative Developer Intern · Portfolio Optimization",
     location: "Singapore",
     dates: "From Dec 2026",
-    current: true,
     summary:
       "Build portfolio allocation, backtesting, and market-data tools in Java, React, and TypeScript.",
     highlights: [
@@ -403,6 +400,8 @@ export const experience = [
     role: "Software Engineer Intern",
     location: "Singapore",
     dates: "Jul — Dec 2026",
+    // Told as past work in About, so it is not also listed as current.
+    rightNow: false,
     summary:
       "Built recruitment portals and sourcing automation across frontend, backend, data, and AWS infrastructure.",
     highlights: [
@@ -788,21 +787,19 @@ export const volunteering = [
   },
 ];
 
-// Technical résumé and the complete LinkedIn Skills listing, reconciled October 2026.
+// Ian's 40 strongest skills: on the December 2026 résumé and used in his own roles or
+// projects. The first two in each group get the largest labels.
 export const skillGroups = [
   {
     label: "Programming languages",
     items: [
       "Python",
-      "C++20",
-      "Java",
-      "Go",
       "TypeScript",
-      "JavaScript",
+      "Java",
       "SQL",
-      "C#",
-      "Bash",
-      "HTML / CSS",
+      "C++20",
+      "Go",
+      "JavaScript",
     ],
   },
   {
@@ -811,125 +808,57 @@ export const skillGroups = [
       "React",
       "Next.js",
       "React Native",
-      "Expo",
       "Tailwind CSS",
-      "Zustand",
-      "TanStack Query",
-      "Unity",
-      "Vite",
     ],
   },
   {
     label: "Backend & APIs",
     items: [
-      "Node.js / Express",
       "FastAPI",
-      "Flask",
+      "Node.js / Express",
       "Spring Boot",
-      "PEGA",
-      "REST",
-      "WebSockets",
-      "SSE",
+      "Flask",
       "Pydantic",
-      "SQLAlchemy",
-      "SQLModel",
-      "pybind11",
-      "Cryptography",
     ],
   },
   {
     label: "AI & machine learning",
     items: [
       "PyTorch",
-      "TensorFlow",
       "scikit-learn",
-      "LightGBM",
-      "XGBoost",
-      "Transformers",
-      "NeMo",
-      "YOLO",
-      "MediaPipe",
-      "Stable-Baselines3",
       "RAG / BM25",
-      "Fine-tuning",
-      "Quantized inference",
-      "Embeddings",
-      "Local LLMs",
-      "Large Language Models (LLM)",
       "Agentic AI Development",
-      "Machine Learning",
-      "Speech recognition",
-      "Reinforcement Learning",
-      "Natural Language Processing (NLP)",
-      "Computer Vision",
-      "OpenCV",
-      "LangChain",
-      "Gemma 4",
+      "Transformers",
+      "XGBoost",
     ],
   },
   {
     label: "Data & quantitative research",
     items: [
-      "NumPy",
       "pandas",
+      "NumPy",
       "SciPy",
       "statsmodels",
-      "Backtrader",
+      "Walk-forward validation",
       "Monte Carlo",
       "VaR / ES",
-      "Option Greeks",
-      "Walk-forward validation",
-      "Jupyter",
-      "GARCH",
-      "Hidden Markov models",
-      "Kalman filters",
-      "ETL Pipelines",
-      "Quantitative Research",
-      "Quantitative Analytics",
-      "Data Analysis",
-      "Financial Markets",
-      "Binance",
-      "Bybit",
     ],
   },
   {
     label: "Databases & storage",
     items: [
       "PostgreSQL",
-      "Supabase",
-      "SQLite",
       "Redis",
-      "Parquet",
-      "Neo4j",
-      "ChromaDB",
+      "Supabase",
     ],
   },
   {
     label: "Cloud & delivery",
     items: [
       "AWS",
-      "AWS EC2",
-      "AWS ECR",
-      "AWS S3",
-      "AWS Cognito",
-      "AWS RDS",
-      "AWS DynamoDB",
-      "AWS CloudFront",
       "Docker",
-      "Docker Compose",
-      "Terraform",
-      "Linux",
       "GitHub Actions",
       "Azure DevOps",
-      "OIDC",
-      "Cloudflare",
-      "Firebase",
-      "Power Automate",
-      "CI / CD",
-      "Cloud Computing",
-      "Vercel",
-      "Cisco Networking",
-      "IP Networking",
     ],
   },
   {
@@ -937,25 +866,8 @@ export const skillGroups = [
     items: [
       "Playwright",
       "Pytest",
-      "Vitest",
       "Git",
-      "CMake",
-      "Streamlit",
-      "Grafana",
       "MCP",
-      "BLE",
-      "Production Engineering",
-      "Software Testing Life Cycle (STLC)",
-    ],
-  },
-  {
-    label: "Business & collaboration",
-    items: [
-      "Project Management",
-      "Leadership",
-      "SAP Products",
-      "Microsoft Products",
-      "Slack",
     ],
   },
 ];

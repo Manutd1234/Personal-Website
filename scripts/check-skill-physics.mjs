@@ -17,34 +17,17 @@ const scope = { exports: {}, require: createRequire(helperPath) };
 runInNewContext(compiled, scope, { filename: fileURLToPath(helperPath) });
 const physics = scope.exports;
 
-// Representative desktop envelopes from the current 123 labels and their font
-// metrics, including all seven decorative forms. These are collision fixtures,
-// not a substitute for the browser's measured text-fit check. Narrow fixtures
-// are deliberately larger to cover the mobile minimum font size.
-const originalDesktopSizes = [
-  [86, 41], [71, 29], [148, 35], [86, 31], [86, 41], [110, 29], [60, 31], [99, 31],
-  [171, 29], [78, 35], [76, 31], [81, 29], [109, 29], [78, 31], [94, 31], [93, 29],
-  [82, 41], [105, 31], [50, 25], [103, 27], [60, 37], [83, 27], [62, 27], [65, 31],
-  [82, 37], [63, 27], [98, 25], [43, 29], [60, 37], [88, 25], [88, 33], [90, 27],
-  [63, 37], [74, 27], [40, 27], [123, 27], [85, 25], [96, 31], [60, 29], [71, 25],
-  [85, 25], [71, 29], [92, 27], [64, 25], [67, 39], [81, 27], [75, 27], [54, 25],
-  [93, 27], [96, 29], [58, 25], [78, 31], [80, 29], [51, 27], [110, 25], [90, 27],
-  [69, 39], [71, 25], [86, 31], [121, 29], [75, 37], [45, 25], [52, 27], [47, 29],
-  [64, 37], [105, 31], [111, 27], [50, 25], [59, 37], [50, 29], [70, 27], [82, 25],
-  [169, 33], [63, 27], [49, 27], [95, 27], [90, 27], [129, 29], [68, 25], [130, 33],
-  [145, 27], [86, 27], [89, 25], [62, 27], [76, 27], [205, 25], [74, 31], [86, 27],
-  [158, 27], [56, 25], [96, 27], [141, 29], [98, 25], [119, 33], [90, 27], [93, 25],
-  [101, 25], [81, 27], [153, 29], [55, 25], [200, 33], [141, 27], [87, 27], [152, 25],
-  [94, 27], [68, 27], [119, 25], [131, 33], [112, 27], [138, 27], [69, 25], [65, 29],
-  [147, 27], [55, 25], [120, 31], [205, 27], [68, 37], [125, 27], [126, 29], [68, 27],
-  [99, 25], [84, 31], [83, 29],
+// Desktop envelopes of the current 40 labels, measured in the browser at 1440px,
+// including all seven decorative forms. These are collision fixtures, not a
+// substitute for the browser's measured text-fit check. Phones draw labels at
+// 0.95 / 1.2 of these sizes; the narrow scenario stays 10% larger than that.
+const desktopSizes = [
+  [86, 54], [68, 35], [94, 52], [94, 38], [89, 54], [126, 35], [53, 46], [115, 46],
+  [125, 35], [87, 52], [194, 38], [114, 35], [86, 54], [61, 46], [78, 46], [76, 35],
+  [60, 44], [123, 33], [88, 29], [99, 29], [60, 47], [84, 38], [134, 29], [36, 45],
+  [60, 47], [96, 29], [45, 29], [219, 41], [104, 38], [137, 31], [48, 42], [61, 31],
+  [90, 47], [111, 29], [197, 38], [28, 38], [80, 44], [130, 45], [103, 33], [63, 29],
 ].map(([width, height]) => ({ width, height }));
-// Retain the former 0.88 desktop envelopes as a conservative stress fixture
-// after compacting the board; mobile still uses these larger dimensions.
-const desktopSizes = originalDesktopSizes.map(({ width, height }) => ({
-  width: Math.ceil(width * 0.88),
-  height: Math.ceil(height * 0.88),
-}));
 const portfolio = ts.createSourceFile("portfolio.ts", readFileSync(new URL("content/portfolio.ts", root), "utf8"), ts.ScriptTarget.Latest, true);
 let catalogCount = 0;
 const catalogGroups = [];
@@ -274,7 +257,7 @@ assert.ok(selectedSeed === undefined || Number.isInteger(Number(selectedSeed)), 
 const compactDesktop = layoutOnly || dragOnly;
 const scenarios = compactDesktop
   ? [["1055px viewport", 924, 428, 1], ["1835px viewport", 1054, 428, 1]]
-  : [["desktop", 980, 538, 1], ["narrow", 340, 478, 1.1]];
+  : [["desktop", 980, 538, 1], ["narrow", 340, 478, 0.95 / 1.2 * 1.1]];
 assert.ok(!selectedCase || scenarios.some(([name]) => name === selectedCase), "--case must name a scenario");
 for (const [name, width, frameHeight, scale] of scenarios.filter(([name]) => !selectedCase || name === selectedCase)) {
   const sizes = desktopSizes.map((size) => ({ width: Math.ceil(size.width * scale), height: Math.ceil(size.height * scale) }));
@@ -353,7 +336,7 @@ for (const [name, width, frameHeight, scale] of scenarios.filter(([name]) => !se
     const naturalUpsideDown = dropped.filter((body) => Math.cos(body.angle) < 0).length;
     if (layoutOnly) {
       assert.equal(growths, 0, `${context}: all labels must fit without expanding the desktop board`);
-      assert.ok(height >= 330 && height <= 428, `${context}: desktop board must remain compact`);
+      assert.ok(height >= 300 && height <= 428, `${context}: desktop board must remain compact`);
       assert.ok(height - pileHeight >= 40 && height - pileHeight <= 130, `${context}: leave modest room above the settled pile`);
       console.log(`${context}: all ${catalogCount} labels fit ${width}×${height}, settled pile ${pileHeight.toFixed(1)}px, headroom ${(height - pileHeight).toFixed(1)}px — PASS`);
       Matter.Engine.clear(engine);

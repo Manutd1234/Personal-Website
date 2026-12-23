@@ -52,6 +52,12 @@ const logos: Readonly<Record<string, Logo>> = {
   ctes: { file: "images/logos/ctes.webp" },
   // https://commons.wikimedia.org/wiki/File:Accenture.svg
   accenture: { file: "images/logos/accenture.webp" },
+  // https://algotrade.ltd/ (header logo, as supplied in its brand folder)
+  algotrade: { file: "images/logos/algotrade.webp", layout: "wide" },
+  // https://dfo.sg/ (header logo, full-size original)
+  "das-family-office": { file: "images/logos/das-family-office.webp" },
+  // https://nm.dev/ (header logo; NM is Numerical Method)
+  "nm-group": { file: "images/logos/nm-group.webp" },
   // https://www.da-strategies.com/
   "d-a-strategies": { file: "images/logos/d-a-strategies.webp", dark: true },
   // https://www.rsaf.gov.sg/about-us/vision-and-mission/
@@ -177,6 +183,7 @@ const details: Readonly<Record<string, CardDetails>> = {
   AlgoTrade: {
     type: "systems",
     title: "Quant Research Intern",
+    logo: "algotrade",
     moves: [
       move(
         "Survival Modelling",
@@ -191,6 +198,7 @@ const details: Readonly<Record<string, CardDetails>> = {
   "DAS Family Office": {
     type: "systems",
     title: "Investment Data Analyst",
+    logo: "das-family-office",
     moves: [
       move(
         "Macro Research",
@@ -205,6 +213,7 @@ const details: Readonly<Record<string, CardDetails>> = {
   "NM Group": {
     type: "systems",
     title: "Quant Developer Intern",
+    logo: "nm-group",
     moves: [
       move(
         "Markowitz Allocation",

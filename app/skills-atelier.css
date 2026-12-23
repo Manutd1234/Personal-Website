@@ -2,7 +2,7 @@
 .skill-physics.skill-atelier {
   --table-paper: #f2f5ec;
   --table-edge: #c4d2c0;
-  --skill-tile-scale: 0.82;
+  --skill-tile-scale: 1.2;
   --skill-label-font: var(--portfolio-sans), "Avenir Next", Arial, sans-serif;
   padding: 0;
   border: 0;
@@ -50,7 +50,7 @@
 }
 
 .skill-atelier .skill-physics-viewport {
-  height: 430px;
+  height: 302px;
   overflow-x: hidden;
   overflow-y: auto;
   scrollbar-gutter: stable;
@@ -67,7 +67,7 @@
 }
 
 .skill-atelier .skill-physics-world {
-  min-height: 330px;
+  min-height: 300px;
   gap: 4px;
   padding: 10px;
   border: 0;
@@ -110,6 +110,12 @@
   font-synthesis: none;
   text-align: center;
   transition: opacity 180ms ease, color 180ms;
+}
+
+/* Labels waiting to drop sit at the board's corner; hide them at once rather
+   than letting the whole set fade out there each time the pile restarts. */
+.skill-atelier .is-live .skill-pill[style*="opacity: 0;"] {
+  transition: none;
 }
 
 .skill-atelier .skill-pill > span {
@@ -280,18 +286,24 @@
 .dark .skill-atelier .skill-physics-viewport:focus-visible {
   outline-color: #e2edbb;
 }
+/* Room for the whole pile once the board is too narrow for the wide layout. */
+@media (max-width: 800px) {
+  .skill-atelier .skill-physics-viewport {
+    height: 344px;
+  }
+}
 @media (max-width: 720px) {
   .skill-physics.skill-atelier {
-    --skill-tile-scale: 0.88;
+    --skill-tile-scale: 0.95;
   }
 }
 
 @media (max-width: 620px) {
   .skill-atelier .skill-physics-viewport {
-    height: 480px;
+    height: 500px;
   }
   .skill-atelier .skill-physics-world {
-    min-height: 478px;
+    min-height: 498px;
     gap: 5px;
   }
   .skill-atelier .skill-pill {
